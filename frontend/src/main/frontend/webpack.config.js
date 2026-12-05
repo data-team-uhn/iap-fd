@@ -57,16 +57,21 @@ const componentModule = (container, component) => [
   "",
 ].join("\n");
 
+// Marks a file written here as finished. The minimizer would otherwise take it up, and read it as a script, which an
+// import and a top-level await are not.
+const AS_WRITTEN = { minimized: true };
+
 // Emits a module for each component, and an assets.json naming them, which joins IAP's own property by property
 function emitComponentModules(compilation) {
   const container = Object.keys(compilation.assets).find(name => name.startsWith(`${FOLDER}/remoteEntry.`));
   const assets = Object.fromEntries(Object.keys(COMPONENTS).map(component => {
     const content = componentModule(container, component);
     const file = hashedName(component, content);
-    compilation.emitAsset(file, new webpack.sources.RawSource(content));
+    compilation.emitAsset(file, new webpack.sources.RawSource(content), AS_WRITTEN);
     return [ `${ASSET_PREFIX}.${component}.js`, file ];
   }));
-  compilation.emitAsset("assets.json", new webpack.sources.RawSource(`${JSON.stringify(assets, null, 2)}\n`));
+  compilation.emitAsset("assets.json", new webpack.sources.RawSource(`${JSON.stringify(assets, null, 2)}\n`),
+    AS_WRITTEN);
 }
 
 // After the hashes are final, since each module names the container's hashed file
