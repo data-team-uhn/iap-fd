@@ -22,9 +22,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    # The integration tests boot two full Sling instances and drive them through a browser, which is
-    # minutes of wall clock on top of the ordinary build
-    timeout-minutes: 90
+    timeout-minutes: 30
 
     steps:
       - name: Checkout
@@ -34,6 +32,14 @@ jobs:
           # .git/config, where the Maven and pnpm downloads that follow could read it.
           persist-credentials: false
 
+      # The parent pom comes from IAP, which publishes no snapshots
+      - name: Checkout IAP
+        uses: actions/checkout@v7
+        with:
+          repository: data-team-uhn/iap
+          path: iap
+          persist-credentials: false
+
       - name: Set up Java
         uses: actions/setup-java@v6
         with:
@@ -41,47 +47,27 @@ jobs:
           java-version: 21
           cache: maven
 
-      # modules/documents/processing is a Python module whose ruff and pytest checks run as part
-      # of the `tests` profile below. It provisions its own virtualenv from requirements-test.txt,
-      # so nothing needs installing here -- this only pins the interpreter it is built from, and
-      # keeps pip's download cache warm between runs. `$CI` makes a provisioning failure fail the
-      # job rather than skip the checks; see modules/documents/processing/run_check.py.
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.13'
-          cache: pip
-          cache-dependency-path: modules/documents/processing/requirements-test.txt
-
       - name: Cache pnpm store
         uses: actions/cache@v6
         with:
           path: ~/.local/share/pnpm/store
-          key: pnpm-${{ hashFiles('aggregated-frontend/src/main/frontend/pnpm-lock.yaml') }}
+          key: pnpm-${{ hashFiles('frontend/src/main/frontend/pnpm-lock.yaml') }}
           restore-keys: pnpm-
 
-      # Chromium is ~150MB and the version is pinned by the e2e package.json, so it only has to be
-      # fetched again when that file changes. The system libraries it needs are installed by the build
-      # itself (see -Dplaywright.install.deps below) and are not part of this cache.
-      - name: Cache Playwright browsers
-        uses: actions/cache@v6
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ hashFiles('integration-tests/src/test/e2e/package.json') }}
-          restore-keys: playwright-
+      # Only the parent pom: the build names no other IAP artifact. The checkout goes once it is installed,
+      # or the license header check would read all of IAP too.
+      - name: Install IAP's parent pom
+        run: |
+          mvn -B -ntp -N -f iap/pom.xml install -Dmaven.deploy.skip=true
+          rm -rf iap
 
-      # The integration tests run in the same job, and the same reactor, as the rest of the build: they
-      # launch the feature the packaging modules have just installed into the local repository, so a
-      # separate job would have to rebuild it or carry it across.
-      #
       # Production mode for the frontend, so that minification/tree-shaking
       # breakages surface here instead of at deployment time
       - name: Full build
         run: >
-          mvn -B -ntp clean install javadoc:javadoc
-          -Ptests -PintegrationTests
+          mvn -B -ntp clean install
+          -Ptests
           -DwebpackArguments=--mode=production
-          -Dplaywright.install.deps=--with-deps
 
       - name: Upload test reports on failure
         if: failure()
@@ -89,17 +75,4 @@ jobs:
         with:
           name: test-reports
           path: '**/target/surefire-reports/'
-          if-no-files-found: ignore
-
-      # A browser test that fails only on CI is close to undiagnosable from the log alone. Playwright
-      # keeps a screenshot of a failure, and a trace and a video of its retry; without this step they
-      # are discarded with the runner.
-      - name: Upload end-to-end test artifacts on failure
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: e2e-report
-          path: |
-            integration-tests/target/e2e-report/
-            integration-tests/target/e2e-results/
           if-no-files-found: ignore

@@ -1,0 +1,7 @@
+{
+  "jcr:primaryType": "ext:Extension",
+  "ext:pointId": "iap/dashboard/widget",
+  "ext:name": "Hello from the front door",
+  "ext:renderURL": "asset:iap-fd.HelloWidget.js",
+  "defaultOrder": 0
+}
