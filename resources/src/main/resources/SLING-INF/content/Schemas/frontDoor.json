@@ -1,0 +1,3546 @@
+{
+  "jcr:primaryType": "sch:Schema",
+  "title": "Multi-centre agreement front door",
+  "v1": {
+    "jcr:primaryType": "sch:SchemaVersion",
+    "version": "1.0",
+    "tags": [
+      "draft"
+    ],
+    "description": "The questions that decide whether a study across TAHSN institutions falls under the multi-centre agreement, and what its implementing letter needs.",
+    "frontDoor": {
+      "jcr:primaryType": "sch:FormRequirement",
+      "label": "Front door",
+      "description": "Tell us about the study, so that it reaches the right reviews.",
+      "scope": {
+        "jcr:primaryType": "sch:Section",
+        "title": "Scope",
+        "acknowledgement": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-01",
+          "text": "Is this project a research activity (a study or a service)?",
+          "dataType": "text",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "description": "This front door is for research activities. A quality improvement or quality assurance (QI/QA) project follows a different pathway.",
+          "option1": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "research",
+            "label": "Yes, it is a research activity"
+          },
+          "option2": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "qi-qa",
+            "label": "No, it is quality improvement or quality assurance"
+          }
+        },
+        "qiQa": {
+          "jcr:primaryType": "sch:Section",
+          "title": "A different pathway",
+          "description": "Quality improvement and quality assurance projects do not go through this front door.",
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/scope/acknowledgement"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "qi-qa"
+              ]
+            }
+          }
+        },
+        "institutions": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-02",
+          "text": "Which institutions will take part in this study? Select all that apply.",
+          "dataType": "text",
+          "minAnswers": 1,
+          "maxAnswers": 0,
+          "option1": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "baycrest",
+            "label": "Baycrest"
+          },
+          "option2": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "camh",
+            "label": "Centre for Addiction and Mental Health"
+          },
+          "option3": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "holland-bloorview",
+            "label": "Holland Bloorview Kids Rehabilitation Hospital"
+          },
+          "option4": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "humber-river",
+            "label": "Humber River Health"
+          },
+          "option5": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "michael-garron",
+            "label": "Michael Garron Hospital"
+          },
+          "option6": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "north-york-general",
+            "label": "North York General Hospital"
+          },
+          "option7": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "scarborough-health",
+            "label": "Scarborough Health Network"
+          },
+          "option8": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sinai-health",
+            "label": "Sinai Health"
+          },
+          "option9": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sickkids",
+            "label": "The Hospital for Sick Children"
+          },
+          "option10": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sunnybrook",
+            "label": "Sunnybrook Health Sciences Centre"
+          },
+          "option11": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "trillium",
+            "label": "Trillium Health Partners"
+          },
+          "option12": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "unity-health",
+            "label": "Unity Health Toronto"
+          },
+          "option13": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "uhn",
+            "label": "University Health Network"
+          },
+          "option14": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "u-of-t",
+            "label": "University of Toronto"
+          },
+          "option15": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "womens-college",
+            "label": "Women's College Hospital"
+          },
+          "option16": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "not-tahsn",
+            "label": "An organization that is not a TAHSN member"
+          },
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/scope/acknowledgement"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "research"
+              ]
+            }
+          }
+        },
+        "singleInstitution": {
+          "jcr:primaryType": "sch:Section",
+          "title": "Outside the multi-centre agreement",
+          "description": "A study with fewer than two TAHSN institutions goes through each institution's standard research review.",
+          "cond:condition": {
+            "jcr:primaryType": "cond:ConditionGroup",
+            "requireAll": true,
+            "condition1": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/scope/acknowledgement"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "research"
+                ]
+              }
+            },
+            "condition2": {
+              "jcr:primaryType": "cond:ConditionGroup",
+              "requireAll": false,
+              "condition1": {
+                "jcr:primaryType": "cond:SingleCondition",
+                "comparator": "less or equal",
+                "operandA": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    "frontDoor/scope/institutions"
+                  ],
+                  "source": "answer",
+                  "aggregate": "count"
+                },
+                "operandB": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    1
+                  ]
+                }
+              },
+              "condition2": {
+                "jcr:primaryType": "cond:ConditionGroup",
+                "requireAll": true,
+                "condition1": {
+                  "jcr:primaryType": "cond:SingleCondition",
+                  "comparator": "less or equal",
+                  "operandA": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "frontDoor/scope/institutions"
+                    ],
+                    "source": "answer",
+                    "aggregate": "count"
+                  },
+                  "operandB": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      2
+                    ]
+                  }
+                },
+                "condition2": {
+                  "jcr:primaryType": "cond:SingleCondition",
+                  "comparator": "includes",
+                  "operandA": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "frontDoor/scope/institutions"
+                    ],
+                    "source": "answer"
+                  },
+                  "operandB": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "not-tahsn"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "registryOnly": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-03",
+          "text": "Is this project only a registry?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "description": "Select No if it also involves other study activities.",
+          "cond:condition": {
+            "jcr:primaryType": "cond:ConditionGroup",
+            "requireAll": true,
+            "condition1": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/scope/acknowledgement"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "research"
+                ]
+              }
+            },
+            "condition2": {
+              "jcr:primaryType": "cond:ConditionGroup",
+              "requireAll": false,
+              "condition1": {
+                "jcr:primaryType": "cond:ConditionGroup",
+                "requireAll": true,
+                "condition1": {
+                  "jcr:primaryType": "cond:SingleCondition",
+                  "comparator": "greater or equal",
+                  "operandA": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "frontDoor/scope/institutions"
+                    ],
+                    "source": "answer",
+                    "aggregate": "count"
+                  },
+                  "operandB": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      2
+                    ]
+                  }
+                },
+                "condition2": {
+                  "jcr:primaryType": "cond:SingleCondition",
+                  "comparator": "excludes",
+                  "operandA": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "frontDoor/scope/institutions"
+                    ],
+                    "source": "answer"
+                  },
+                  "operandB": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "not-tahsn"
+                    ]
+                  }
+                }
+              },
+              "condition2": {
+                "jcr:primaryType": "cond:SingleCondition",
+                "comparator": "greater or equal",
+                "operandA": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    "frontDoor/scope/institutions"
+                  ],
+                  "source": "answer",
+                  "aggregate": "count"
+                },
+                "operandB": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "registry": {
+          "jcr:primaryType": "sch:Section",
+          "title": "Outside the multi-centre agreement",
+          "description": "A registry goes through the registry governance pathway.",
+          "cond:condition": {
+            "jcr:primaryType": "cond:ConditionGroup",
+            "requireAll": true,
+            "condition1": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/scope/acknowledgement"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "research"
+                ]
+              }
+            },
+            "condition2": {
+              "jcr:primaryType": "cond:ConditionGroup",
+              "requireAll": false,
+              "condition1": {
+                "jcr:primaryType": "cond:ConditionGroup",
+                "requireAll": true,
+                "condition1": {
+                  "jcr:primaryType": "cond:SingleCondition",
+                  "comparator": "greater or equal",
+                  "operandA": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "frontDoor/scope/institutions"
+                    ],
+                    "source": "answer",
+                    "aggregate": "count"
+                  },
+                  "operandB": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      2
+                    ]
+                  }
+                },
+                "condition2": {
+                  "jcr:primaryType": "cond:SingleCondition",
+                  "comparator": "excludes",
+                  "operandA": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "frontDoor/scope/institutions"
+                    ],
+                    "source": "answer"
+                  },
+                  "operandB": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "not-tahsn"
+                    ]
+                  }
+                }
+              },
+              "condition2": {
+                "jcr:primaryType": "cond:SingleCondition",
+                "comparator": "greater or equal",
+                "operandA": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    "frontDoor/scope/institutions"
+                  ],
+                  "source": "answer",
+                  "aggregate": "count"
+                },
+                "operandB": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    3
+                  ]
+                }
+              }
+            },
+            "condition3": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/scope/registryOnly"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  true
+                ]
+              }
+            }
+          }
+        }
+      },
+      "leadSite": {
+        "jcr:primaryType": "sch:Section",
+        "title": "Lead site and enrolment",
+        "cond:condition": {
+          "jcr:primaryType": "cond:ConditionGroup",
+          "requireAll": true,
+          "condition1": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/scope/acknowledgement"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "research"
+              ]
+            }
+          },
+          "condition2": {
+            "jcr:primaryType": "cond:ConditionGroup",
+            "requireAll": false,
+            "condition1": {
+              "jcr:primaryType": "cond:ConditionGroup",
+              "requireAll": true,
+              "condition1": {
+                "jcr:primaryType": "cond:SingleCondition",
+                "comparator": "greater or equal",
+                "operandA": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    "frontDoor/scope/institutions"
+                  ],
+                  "source": "answer",
+                  "aggregate": "count"
+                },
+                "operandB": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    2
+                  ]
+                }
+              },
+              "condition2": {
+                "jcr:primaryType": "cond:SingleCondition",
+                "comparator": "excludes",
+                "operandA": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    "frontDoor/scope/institutions"
+                  ],
+                  "source": "answer"
+                },
+                "operandB": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    "not-tahsn"
+                  ]
+                }
+              }
+            },
+            "condition2": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "greater or equal",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/scope/institutions"
+                ],
+                "source": "answer",
+                "aggregate": "count"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  3
+                ]
+              }
+            }
+          },
+          "condition3": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/scope/registryOnly"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                false
+              ]
+            }
+          }
+        },
+        "grantRecipient": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-04",
+          "text": "Does one of the participating institutions receive the grant funding for this project directly from the funder?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1
+        },
+        "grantRecipientInstitution": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-04",
+          "text": "Which institution receives the grant funding?",
+          "dataType": "text",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "option1": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "baycrest",
+            "label": "Baycrest"
+          },
+          "option2": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "camh",
+            "label": "Centre for Addiction and Mental Health"
+          },
+          "option3": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "holland-bloorview",
+            "label": "Holland Bloorview Kids Rehabilitation Hospital"
+          },
+          "option4": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "humber-river",
+            "label": "Humber River Health"
+          },
+          "option5": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "michael-garron",
+            "label": "Michael Garron Hospital"
+          },
+          "option6": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "north-york-general",
+            "label": "North York General Hospital"
+          },
+          "option7": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "scarborough-health",
+            "label": "Scarborough Health Network"
+          },
+          "option8": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sinai-health",
+            "label": "Sinai Health"
+          },
+          "option9": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sickkids",
+            "label": "The Hospital for Sick Children"
+          },
+          "option10": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sunnybrook",
+            "label": "Sunnybrook Health Sciences Centre"
+          },
+          "option11": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "trillium",
+            "label": "Trillium Health Partners"
+          },
+          "option12": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "unity-health",
+            "label": "Unity Health Toronto"
+          },
+          "option13": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "uhn",
+            "label": "University Health Network"
+          },
+          "option14": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "u-of-t",
+            "label": "University of Toronto"
+          },
+          "option15": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "womens-college",
+            "label": "Women's College Hospital"
+          },
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/leadSite/grantRecipient"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                true
+              ]
+            }
+          }
+        },
+        "protocolBySingleInstitution": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-05",
+          "text": "Was the protocol written by a single institution?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "description": "For non-clinical work, the scope of work or the research plan.",
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/leadSite/grantRecipient"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                false
+              ]
+            }
+          }
+        },
+        "protocolInstitution": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-05",
+          "text": "Which institution wrote it?",
+          "dataType": "text",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "option1": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "baycrest",
+            "label": "Baycrest"
+          },
+          "option2": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "camh",
+            "label": "Centre for Addiction and Mental Health"
+          },
+          "option3": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "holland-bloorview",
+            "label": "Holland Bloorview Kids Rehabilitation Hospital"
+          },
+          "option4": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "humber-river",
+            "label": "Humber River Health"
+          },
+          "option5": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "michael-garron",
+            "label": "Michael Garron Hospital"
+          },
+          "option6": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "north-york-general",
+            "label": "North York General Hospital"
+          },
+          "option7": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "scarborough-health",
+            "label": "Scarborough Health Network"
+          },
+          "option8": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sinai-health",
+            "label": "Sinai Health"
+          },
+          "option9": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sickkids",
+            "label": "The Hospital for Sick Children"
+          },
+          "option10": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sunnybrook",
+            "label": "Sunnybrook Health Sciences Centre"
+          },
+          "option11": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "trillium",
+            "label": "Trillium Health Partners"
+          },
+          "option12": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "unity-health",
+            "label": "Unity Health Toronto"
+          },
+          "option13": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "uhn",
+            "label": "University Health Network"
+          },
+          "option14": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "u-of-t",
+            "label": "University of Toronto"
+          },
+          "option15": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "womens-college",
+            "label": "Women's College Hospital"
+          },
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/leadSite/protocolBySingleInstitution"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                true
+              ]
+            }
+          }
+        },
+        "agreedLeadSite": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-06",
+          "text": "Which institution have the investigators agreed will lead this study?",
+          "dataType": "text",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "description": "Choose Not decided yet if there is no agreement yet.",
+          "option1": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "baycrest",
+            "label": "Baycrest"
+          },
+          "option2": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "camh",
+            "label": "Centre for Addiction and Mental Health"
+          },
+          "option3": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "holland-bloorview",
+            "label": "Holland Bloorview Kids Rehabilitation Hospital"
+          },
+          "option4": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "humber-river",
+            "label": "Humber River Health"
+          },
+          "option5": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "michael-garron",
+            "label": "Michael Garron Hospital"
+          },
+          "option6": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "north-york-general",
+            "label": "North York General Hospital"
+          },
+          "option7": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "scarborough-health",
+            "label": "Scarborough Health Network"
+          },
+          "option8": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sinai-health",
+            "label": "Sinai Health"
+          },
+          "option9": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sickkids",
+            "label": "The Hospital for Sick Children"
+          },
+          "option10": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sunnybrook",
+            "label": "Sunnybrook Health Sciences Centre"
+          },
+          "option11": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "trillium",
+            "label": "Trillium Health Partners"
+          },
+          "option12": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "unity-health",
+            "label": "Unity Health Toronto"
+          },
+          "option13": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "uhn",
+            "label": "University Health Network"
+          },
+          "option14": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "u-of-t",
+            "label": "University of Toronto"
+          },
+          "option15": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "womens-college",
+            "label": "Women's College Hospital"
+          },
+          "option16": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "not-decided",
+            "label": "Not decided yet"
+          },
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/leadSite/protocolBySingleInstitution"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                false
+              ]
+            }
+          }
+        },
+        "prospective": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-07",
+          "text": "Will participants be recruited into this study going forward (prospective enrolment)?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "description": "Select No if the study only uses data or materials that already exist."
+        }
+      },
+      "prospective": {
+        "jcr:primaryType": "sch:Section",
+        "title": "Prospective study",
+        "cond:condition": {
+          "jcr:primaryType": "cond:ConditionGroup",
+          "requireAll": true,
+          "condition1": {
+            "jcr:primaryType": "cond:ConditionGroup",
+            "requireAll": true,
+            "condition1": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/scope/acknowledgement"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "research"
+                ]
+              }
+            },
+            "condition2": {
+              "jcr:primaryType": "cond:ConditionGroup",
+              "requireAll": false,
+              "condition1": {
+                "jcr:primaryType": "cond:ConditionGroup",
+                "requireAll": true,
+                "condition1": {
+                  "jcr:primaryType": "cond:SingleCondition",
+                  "comparator": "greater or equal",
+                  "operandA": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "frontDoor/scope/institutions"
+                    ],
+                    "source": "answer",
+                    "aggregate": "count"
+                  },
+                  "operandB": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      2
+                    ]
+                  }
+                },
+                "condition2": {
+                  "jcr:primaryType": "cond:SingleCondition",
+                  "comparator": "excludes",
+                  "operandA": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "frontDoor/scope/institutions"
+                    ],
+                    "source": "answer"
+                  },
+                  "operandB": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "not-tahsn"
+                    ]
+                  }
+                }
+              },
+              "condition2": {
+                "jcr:primaryType": "cond:SingleCondition",
+                "comparator": "greater or equal",
+                "operandA": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    "frontDoor/scope/institutions"
+                  ],
+                  "source": "answer",
+                  "aggregate": "count"
+                },
+                "operandB": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    3
+                  ]
+                }
+              }
+            },
+            "condition3": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/scope/registryOnly"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  false
+                ]
+              }
+            }
+          },
+          "condition2": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/leadSite/prospective"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                true
+              ]
+            }
+          }
+        },
+        "drug": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-08",
+          "text": "Will participants be given a drug (a pharmaceutical or biological product) in this study?",
+          "dataType": "text",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "description": "Choose the option that fits best.",
+          "option1": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "investigational",
+            "label": "Yes, an unapproved or unlicensed drug (investigational product)"
+          },
+          "option2": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "off-label",
+            "label": "Yes, an approved drug used differently from its approval (off-label or novel use)"
+          },
+          "option3": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "standard-care",
+            "label": "Yes, an approved drug used strictly as authorized (standard care)"
+          },
+          "option4": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "none",
+            "label": "No drug is given"
+          },
+          "option5": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "not-sure",
+            "label": "Not sure"
+          }
+        },
+        "naturalHealthProduct": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-09",
+          "text": "Does this study test a natural health product for a therapeutic claim, or use one outside its standard conditions?",
+          "dataType": "text",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "option1": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "yes",
+            "label": "Yes"
+          },
+          "option2": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "no",
+            "label": "No"
+          },
+          "option3": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "not-sure",
+            "label": "Not sure"
+          },
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "is not empty",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/drug"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": []
+            }
+          }
+        },
+        "naturalHealthProductExit": {
+          "jcr:primaryType": "sch:Section",
+          "title": "Outside the multi-centre agreement",
+          "description": "A study testing a natural health product this way is outside the scope of this front door.",
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/naturalHealthProduct"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "yes"
+              ]
+            }
+          }
+        },
+        "investigationalDevice": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-10",
+          "text": "Does this study test a Class II, III or IV medical device outside its licensed intended use?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "includes any",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/naturalHealthProduct"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "no",
+                "not-sure"
+              ]
+            }
+          }
+        },
+        "investigationalDeviceExit": {
+          "jcr:primaryType": "sch:Section",
+          "title": "Outside the multi-centre agreement",
+          "description": "A study testing a medical device outside its licensed intended use is outside the scope of this front door.",
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/investigationalDevice"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                true
+              ]
+            }
+          }
+        },
+        "thirdPartyPharma": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-11",
+          "text": "Is a pharmaceutical company, other than the participating institutions, involved in this study?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "description": "For example as the sponsor, a funder, or the supplier of the study drug.",
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/investigationalDevice"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                false
+              ]
+            }
+          }
+        },
+        "pharmaSponsor": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-12",
+          "text": "Is the pharmaceutical company the sponsor of this clinical trial?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "description": "The sponsor is the party responsible for starting, managing or financing the trial.",
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/thirdPartyPharma"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                true
+              ]
+            }
+          }
+        },
+        "pharmaSponsorExit": {
+          "jcr:primaryType": "sch:Section",
+          "title": "Outside the multi-centre agreement",
+          "description": "A clinical trial sponsored by a pharmaceutical company goes through each institution's standard clinical trial review.",
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/pharmaSponsor"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                true
+              ]
+            }
+          }
+        },
+        "pharmaFunding": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-13",
+          "text": "Is the pharmaceutical company providing funding for this study?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/pharmaSponsor"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                false
+              ]
+            }
+          }
+        },
+        "pharmaFundingInstitution": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-13",
+          "text": "Which institution receives the funding?",
+          "dataType": "text",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "option1": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "baycrest",
+            "label": "Baycrest"
+          },
+          "option2": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "camh",
+            "label": "Centre for Addiction and Mental Health"
+          },
+          "option3": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "holland-bloorview",
+            "label": "Holland Bloorview Kids Rehabilitation Hospital"
+          },
+          "option4": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "humber-river",
+            "label": "Humber River Health"
+          },
+          "option5": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "michael-garron",
+            "label": "Michael Garron Hospital"
+          },
+          "option6": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "north-york-general",
+            "label": "North York General Hospital"
+          },
+          "option7": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "scarborough-health",
+            "label": "Scarborough Health Network"
+          },
+          "option8": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sinai-health",
+            "label": "Sinai Health"
+          },
+          "option9": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sickkids",
+            "label": "The Hospital for Sick Children"
+          },
+          "option10": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sunnybrook",
+            "label": "Sunnybrook Health Sciences Centre"
+          },
+          "option11": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "trillium",
+            "label": "Trillium Health Partners"
+          },
+          "option12": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "unity-health",
+            "label": "Unity Health Toronto"
+          },
+          "option13": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "uhn",
+            "label": "University Health Network"
+          },
+          "option14": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "u-of-t",
+            "label": "University of Toronto"
+          },
+          "option15": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "womens-college",
+            "label": "Women's College Hospital"
+          },
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/pharmaFunding"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                true
+              ]
+            }
+          }
+        },
+        "grantFunded": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-14",
+          "text": "Is this study funded by a grant?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/pharmaFunding"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                false
+              ]
+            }
+          }
+        },
+        "grantFundedInstitution": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-14",
+          "text": "Which institution receives the grant?",
+          "dataType": "text",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "option1": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "baycrest",
+            "label": "Baycrest"
+          },
+          "option2": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "camh",
+            "label": "Centre for Addiction and Mental Health"
+          },
+          "option3": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "holland-bloorview",
+            "label": "Holland Bloorview Kids Rehabilitation Hospital"
+          },
+          "option4": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "humber-river",
+            "label": "Humber River Health"
+          },
+          "option5": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "michael-garron",
+            "label": "Michael Garron Hospital"
+          },
+          "option6": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "north-york-general",
+            "label": "North York General Hospital"
+          },
+          "option7": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "scarborough-health",
+            "label": "Scarborough Health Network"
+          },
+          "option8": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sinai-health",
+            "label": "Sinai Health"
+          },
+          "option9": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sickkids",
+            "label": "The Hospital for Sick Children"
+          },
+          "option10": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sunnybrook",
+            "label": "Sunnybrook Health Sciences Centre"
+          },
+          "option11": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "trillium",
+            "label": "Trillium Health Partners"
+          },
+          "option12": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "unity-health",
+            "label": "Unity Health Toronto"
+          },
+          "option13": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "uhn",
+            "label": "University Health Network"
+          },
+          "option14": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "u-of-t",
+            "label": "University of Toronto"
+          },
+          "option15": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "womens-college",
+            "label": "Women's College Hospital"
+          },
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/grantFunded"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                true
+              ]
+            }
+          }
+        },
+        "pharmaDrug": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-15",
+          "text": "Is the pharmaceutical company providing the study drug?",
+          "dataType": "text",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "option1": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "yes",
+            "label": "Yes"
+          },
+          "option2": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "no",
+            "label": "No"
+          },
+          "option3": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "not-sure",
+            "label": "Not sure"
+          },
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/pharmaSponsor"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                false
+              ]
+            }
+          }
+        },
+        "integratedStudy": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-16",
+          "text": "Is the drug or device being tested as part of one integrated study run across institutions?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "description": "In an integrated study, each institution carries out part of the same study.",
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/pharmaDrug"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "yes"
+              ]
+            }
+          }
+        },
+        "testedAtSeveral": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-17",
+          "text": "Is the drug or device being tested at more than one TAHSN institution?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/integratedStudy"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                true
+              ]
+            }
+          }
+        },
+        "testingInstitution": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-17",
+          "text": "At which institution is it tested?",
+          "dataType": "text",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "option1": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "baycrest",
+            "label": "Baycrest"
+          },
+          "option2": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "camh",
+            "label": "Centre for Addiction and Mental Health"
+          },
+          "option3": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "holland-bloorview",
+            "label": "Holland Bloorview Kids Rehabilitation Hospital"
+          },
+          "option4": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "humber-river",
+            "label": "Humber River Health"
+          },
+          "option5": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "michael-garron",
+            "label": "Michael Garron Hospital"
+          },
+          "option6": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "north-york-general",
+            "label": "North York General Hospital"
+          },
+          "option7": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "scarborough-health",
+            "label": "Scarborough Health Network"
+          },
+          "option8": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sinai-health",
+            "label": "Sinai Health"
+          },
+          "option9": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sickkids",
+            "label": "The Hospital for Sick Children"
+          },
+          "option10": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sunnybrook",
+            "label": "Sunnybrook Health Sciences Centre"
+          },
+          "option11": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "trillium",
+            "label": "Trillium Health Partners"
+          },
+          "option12": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "unity-health",
+            "label": "Unity Health Toronto"
+          },
+          "option13": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "uhn",
+            "label": "University Health Network"
+          },
+          "option14": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "u-of-t",
+            "label": "University of Toronto"
+          },
+          "option15": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "womens-college",
+            "label": "Women's College Hospital"
+          },
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/testedAtSeveral"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                false
+              ]
+            }
+          }
+        },
+        "majorityTestingInstitution": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-18",
+          "text": "Which institution will account for most of the drug or device testing?",
+          "dataType": "text",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "option1": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "baycrest",
+            "label": "Baycrest"
+          },
+          "option2": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "camh",
+            "label": "Centre for Addiction and Mental Health"
+          },
+          "option3": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "holland-bloorview",
+            "label": "Holland Bloorview Kids Rehabilitation Hospital"
+          },
+          "option4": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "humber-river",
+            "label": "Humber River Health"
+          },
+          "option5": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "michael-garron",
+            "label": "Michael Garron Hospital"
+          },
+          "option6": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "north-york-general",
+            "label": "North York General Hospital"
+          },
+          "option7": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "scarborough-health",
+            "label": "Scarborough Health Network"
+          },
+          "option8": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sinai-health",
+            "label": "Sinai Health"
+          },
+          "option9": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sickkids",
+            "label": "The Hospital for Sick Children"
+          },
+          "option10": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sunnybrook",
+            "label": "Sunnybrook Health Sciences Centre"
+          },
+          "option11": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "trillium",
+            "label": "Trillium Health Partners"
+          },
+          "option12": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "unity-health",
+            "label": "Unity Health Toronto"
+          },
+          "option13": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "uhn",
+            "label": "University Health Network"
+          },
+          "option14": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "u-of-t",
+            "label": "University of Toronto"
+          },
+          "option15": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "womens-college",
+            "label": "Women's College Hospital"
+          },
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/testedAtSeveral"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                true
+              ]
+            }
+          }
+        },
+        "roles": {
+          "jcr:primaryType": "sch:Section",
+          "title": "What each institution will do",
+          "description": "Select every institution for each role it takes.",
+          "cond:condition": {
+            "jcr:primaryType": "cond:ConditionGroup",
+            "requireAll": false,
+            "condition1": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/prospective/thirdPartyPharma"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  false
+                ]
+              }
+            },
+            "condition2": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/prospective/pharmaSponsor"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  false
+                ]
+              }
+            }
+          },
+          "subSite": {
+            "jcr:primaryType": "sch:Question",
+            "specificationId": "FD-19",
+            "text": "Which institutions take this role: sub-site?",
+            "dataType": "text",
+            "minAnswers": 0,
+            "maxAnswers": 0,
+            "option1": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "baycrest",
+              "label": "Baycrest"
+            },
+            "option2": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "camh",
+              "label": "Centre for Addiction and Mental Health"
+            },
+            "option3": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "holland-bloorview",
+              "label": "Holland Bloorview Kids Rehabilitation Hospital"
+            },
+            "option4": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "humber-river",
+              "label": "Humber River Health"
+            },
+            "option5": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "michael-garron",
+              "label": "Michael Garron Hospital"
+            },
+            "option6": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "north-york-general",
+              "label": "North York General Hospital"
+            },
+            "option7": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "scarborough-health",
+              "label": "Scarborough Health Network"
+            },
+            "option8": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sinai-health",
+              "label": "Sinai Health"
+            },
+            "option9": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sickkids",
+              "label": "The Hospital for Sick Children"
+            },
+            "option10": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sunnybrook",
+              "label": "Sunnybrook Health Sciences Centre"
+            },
+            "option11": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "trillium",
+              "label": "Trillium Health Partners"
+            },
+            "option12": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "unity-health",
+              "label": "Unity Health Toronto"
+            },
+            "option13": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "uhn",
+              "label": "University Health Network"
+            },
+            "option14": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "u-of-t",
+              "label": "University of Toronto"
+            },
+            "option15": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "womens-college",
+              "label": "Women's College Hospital"
+            },
+            "option16": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "not-tahsn",
+              "label": "An organization that is not a TAHSN member"
+            }
+          },
+          "recruitmentConsent": {
+            "jcr:primaryType": "sch:Question",
+            "specificationId": "FD-19",
+            "text": "Which institutions take this role: recruitment and consent?",
+            "dataType": "text",
+            "minAnswers": 0,
+            "maxAnswers": 0,
+            "option1": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "baycrest",
+              "label": "Baycrest"
+            },
+            "option2": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "camh",
+              "label": "Centre for Addiction and Mental Health"
+            },
+            "option3": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "holland-bloorview",
+              "label": "Holland Bloorview Kids Rehabilitation Hospital"
+            },
+            "option4": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "humber-river",
+              "label": "Humber River Health"
+            },
+            "option5": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "michael-garron",
+              "label": "Michael Garron Hospital"
+            },
+            "option6": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "north-york-general",
+              "label": "North York General Hospital"
+            },
+            "option7": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "scarborough-health",
+              "label": "Scarborough Health Network"
+            },
+            "option8": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sinai-health",
+              "label": "Sinai Health"
+            },
+            "option9": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sickkids",
+              "label": "The Hospital for Sick Children"
+            },
+            "option10": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sunnybrook",
+              "label": "Sunnybrook Health Sciences Centre"
+            },
+            "option11": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "trillium",
+              "label": "Trillium Health Partners"
+            },
+            "option12": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "unity-health",
+              "label": "Unity Health Toronto"
+            },
+            "option13": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "uhn",
+              "label": "University Health Network"
+            },
+            "option14": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "u-of-t",
+              "label": "University of Toronto"
+            },
+            "option15": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "womens-college",
+              "label": "Women's College Hospital"
+            },
+            "option16": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "not-tahsn",
+              "label": "An organization that is not a TAHSN member"
+            }
+          },
+          "analysis": {
+            "jcr:primaryType": "sch:Question",
+            "specificationId": "FD-19",
+            "text": "Which institutions take this role: analysis (involved in publication)?",
+            "dataType": "text",
+            "minAnswers": 0,
+            "maxAnswers": 0,
+            "option1": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "baycrest",
+              "label": "Baycrest"
+            },
+            "option2": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "camh",
+              "label": "Centre for Addiction and Mental Health"
+            },
+            "option3": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "holland-bloorview",
+              "label": "Holland Bloorview Kids Rehabilitation Hospital"
+            },
+            "option4": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "humber-river",
+              "label": "Humber River Health"
+            },
+            "option5": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "michael-garron",
+              "label": "Michael Garron Hospital"
+            },
+            "option6": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "north-york-general",
+              "label": "North York General Hospital"
+            },
+            "option7": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "scarborough-health",
+              "label": "Scarborough Health Network"
+            },
+            "option8": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sinai-health",
+              "label": "Sinai Health"
+            },
+            "option9": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sickkids",
+              "label": "The Hospital for Sick Children"
+            },
+            "option10": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sunnybrook",
+              "label": "Sunnybrook Health Sciences Centre"
+            },
+            "option11": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "trillium",
+              "label": "Trillium Health Partners"
+            },
+            "option12": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "unity-health",
+              "label": "Unity Health Toronto"
+            },
+            "option13": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "uhn",
+              "label": "University Health Network"
+            },
+            "option14": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "u-of-t",
+              "label": "University of Toronto"
+            },
+            "option15": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "womens-college",
+              "label": "Women's College Hospital"
+            },
+            "option16": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "not-tahsn",
+              "label": "An organization that is not a TAHSN member"
+            }
+          },
+          "feeForService": {
+            "jcr:primaryType": "sch:Question",
+            "specificationId": "FD-19",
+            "text": "Which institutions take this role: fee for service?",
+            "dataType": "text",
+            "minAnswers": 0,
+            "maxAnswers": 0,
+            "option1": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "baycrest",
+              "label": "Baycrest"
+            },
+            "option2": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "camh",
+              "label": "Centre for Addiction and Mental Health"
+            },
+            "option3": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "holland-bloorview",
+              "label": "Holland Bloorview Kids Rehabilitation Hospital"
+            },
+            "option4": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "humber-river",
+              "label": "Humber River Health"
+            },
+            "option5": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "michael-garron",
+              "label": "Michael Garron Hospital"
+            },
+            "option6": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "north-york-general",
+              "label": "North York General Hospital"
+            },
+            "option7": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "scarborough-health",
+              "label": "Scarborough Health Network"
+            },
+            "option8": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sinai-health",
+              "label": "Sinai Health"
+            },
+            "option9": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sickkids",
+              "label": "The Hospital for Sick Children"
+            },
+            "option10": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sunnybrook",
+              "label": "Sunnybrook Health Sciences Centre"
+            },
+            "option11": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "trillium",
+              "label": "Trillium Health Partners"
+            },
+            "option12": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "unity-health",
+              "label": "Unity Health Toronto"
+            },
+            "option13": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "uhn",
+              "label": "University Health Network"
+            },
+            "option14": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "u-of-t",
+              "label": "University of Toronto"
+            },
+            "option15": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "womens-college",
+              "label": "Women's College Hospital"
+            },
+            "option16": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "not-tahsn",
+              "label": "An organization that is not a TAHSN member"
+            }
+          },
+          "postersOnly": {
+            "jcr:primaryType": "sch:Question",
+            "specificationId": "FD-19",
+            "text": "Which institutions take this role: posters only?",
+            "dataType": "text",
+            "minAnswers": 0,
+            "maxAnswers": 0,
+            "option1": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "baycrest",
+              "label": "Baycrest"
+            },
+            "option2": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "camh",
+              "label": "Centre for Addiction and Mental Health"
+            },
+            "option3": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "holland-bloorview",
+              "label": "Holland Bloorview Kids Rehabilitation Hospital"
+            },
+            "option4": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "humber-river",
+              "label": "Humber River Health"
+            },
+            "option5": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "michael-garron",
+              "label": "Michael Garron Hospital"
+            },
+            "option6": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "north-york-general",
+              "label": "North York General Hospital"
+            },
+            "option7": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "scarborough-health",
+              "label": "Scarborough Health Network"
+            },
+            "option8": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sinai-health",
+              "label": "Sinai Health"
+            },
+            "option9": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sickkids",
+              "label": "The Hospital for Sick Children"
+            },
+            "option10": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sunnybrook",
+              "label": "Sunnybrook Health Sciences Centre"
+            },
+            "option11": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "trillium",
+              "label": "Trillium Health Partners"
+            },
+            "option12": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "unity-health",
+              "label": "Unity Health Toronto"
+            },
+            "option13": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "uhn",
+              "label": "University Health Network"
+            },
+            "option14": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "u-of-t",
+              "label": "University of Toronto"
+            },
+            "option15": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "womens-college",
+              "label": "Women's College Hospital"
+            },
+            "option16": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "not-tahsn",
+              "label": "An organization that is not a TAHSN member"
+            }
+          },
+          "otherRole": {
+            "jcr:primaryType": "sch:Question",
+            "specificationId": "FD-19",
+            "text": "Which institutions take this role: other, or not sure?",
+            "dataType": "text",
+            "minAnswers": 0,
+            "maxAnswers": 0,
+            "option1": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "baycrest",
+              "label": "Baycrest"
+            },
+            "option2": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "camh",
+              "label": "Centre for Addiction and Mental Health"
+            },
+            "option3": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "holland-bloorview",
+              "label": "Holland Bloorview Kids Rehabilitation Hospital"
+            },
+            "option4": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "humber-river",
+              "label": "Humber River Health"
+            },
+            "option5": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "michael-garron",
+              "label": "Michael Garron Hospital"
+            },
+            "option6": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "north-york-general",
+              "label": "North York General Hospital"
+            },
+            "option7": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "scarborough-health",
+              "label": "Scarborough Health Network"
+            },
+            "option8": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sinai-health",
+              "label": "Sinai Health"
+            },
+            "option9": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sickkids",
+              "label": "The Hospital for Sick Children"
+            },
+            "option10": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "sunnybrook",
+              "label": "Sunnybrook Health Sciences Centre"
+            },
+            "option11": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "trillium",
+              "label": "Trillium Health Partners"
+            },
+            "option12": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "unity-health",
+              "label": "Unity Health Toronto"
+            },
+            "option13": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "uhn",
+              "label": "University Health Network"
+            },
+            "option14": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "u-of-t",
+              "label": "University of Toronto"
+            },
+            "option15": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "womens-college",
+              "label": "Women's College Hospital"
+            },
+            "option16": {
+              "jcr:primaryType": "sch:AnswerOption",
+              "value": "not-tahsn",
+              "label": "An organization that is not a TAHSN member"
+            }
+          }
+        },
+        "serviceInstitution": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-20",
+          "text": "Which institution is providing the research support service for a fee?",
+          "dataType": "text",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "option1": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "baycrest",
+            "label": "Baycrest"
+          },
+          "option2": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "camh",
+            "label": "Centre for Addiction and Mental Health"
+          },
+          "option3": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "holland-bloorview",
+            "label": "Holland Bloorview Kids Rehabilitation Hospital"
+          },
+          "option4": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "humber-river",
+            "label": "Humber River Health"
+          },
+          "option5": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "michael-garron",
+            "label": "Michael Garron Hospital"
+          },
+          "option6": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "north-york-general",
+            "label": "North York General Hospital"
+          },
+          "option7": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "scarborough-health",
+            "label": "Scarborough Health Network"
+          },
+          "option8": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sinai-health",
+            "label": "Sinai Health"
+          },
+          "option9": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sickkids",
+            "label": "The Hospital for Sick Children"
+          },
+          "option10": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sunnybrook",
+            "label": "Sunnybrook Health Sciences Centre"
+          },
+          "option11": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "trillium",
+            "label": "Trillium Health Partners"
+          },
+          "option12": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "unity-health",
+            "label": "Unity Health Toronto"
+          },
+          "option13": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "uhn",
+            "label": "University Health Network"
+          },
+          "option14": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "u-of-t",
+            "label": "University of Toronto"
+          },
+          "option15": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "womens-college",
+            "label": "Women's College Hospital"
+          },
+          "cond:condition": {
+            "jcr:primaryType": "cond:ConditionGroup",
+            "requireAll": false,
+            "condition1": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "is not empty",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/prospective/roles/feeForService"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": []
+              }
+            },
+            "condition2": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/prospective/authorship"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "author"
+                ]
+              }
+            }
+          }
+        },
+        "servicePerformer": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-21",
+          "text": "Is that institution also the party that will perform the service?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "is not empty",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/serviceInstitution"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": []
+            }
+          }
+        },
+        "transfer": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-22",
+          "text": "Will human data or human materials be transferred between institutions as part of this clinical trial?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "cond:condition": {
+            "jcr:primaryType": "cond:ConditionGroup",
+            "requireAll": false,
+            "condition1": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/prospective/thirdPartyPharma"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  false
+                ]
+              }
+            },
+            "condition2": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/prospective/pharmaSponsor"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  false
+                ]
+              }
+            }
+          }
+        },
+        "transferToLead": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-23",
+          "text": "Will data or materials collected from trial participants be sent from the participating institutions to the lead institution?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/transfer"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                true
+              ]
+            }
+          }
+        },
+        "transferForAnalysis": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-24",
+          "text": "Will materials be sent from the lead institution to one particular institution, so that it can carry out analysis for this study?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/transferToLead"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                false
+              ]
+            }
+          }
+        },
+        "authorship": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-25",
+          "text": "Will the investigator at that institution be an author or a non-author contributor?",
+          "dataType": "text",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "description": "As the ICMJE recommendations on authorship define them.",
+          "option1": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "author",
+            "label": "Author"
+          },
+          "option2": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "non-author",
+            "label": "Non-author contributor"
+          },
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/prospective/transferForAnalysis"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                true
+              ]
+            }
+          }
+        }
+      },
+      "retrospective": {
+        "jcr:primaryType": "sch:Section",
+        "title": "Transfer of data and materials",
+        "cond:condition": {
+          "jcr:primaryType": "cond:ConditionGroup",
+          "requireAll": true,
+          "condition1": {
+            "jcr:primaryType": "cond:ConditionGroup",
+            "requireAll": true,
+            "condition1": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/scope/acknowledgement"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "research"
+                ]
+              }
+            },
+            "condition2": {
+              "jcr:primaryType": "cond:ConditionGroup",
+              "requireAll": false,
+              "condition1": {
+                "jcr:primaryType": "cond:ConditionGroup",
+                "requireAll": true,
+                "condition1": {
+                  "jcr:primaryType": "cond:SingleCondition",
+                  "comparator": "greater or equal",
+                  "operandA": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "frontDoor/scope/institutions"
+                    ],
+                    "source": "answer",
+                    "aggregate": "count"
+                  },
+                  "operandB": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      2
+                    ]
+                  }
+                },
+                "condition2": {
+                  "jcr:primaryType": "cond:SingleCondition",
+                  "comparator": "excludes",
+                  "operandA": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "frontDoor/scope/institutions"
+                    ],
+                    "source": "answer"
+                  },
+                  "operandB": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "not-tahsn"
+                    ]
+                  }
+                }
+              },
+              "condition2": {
+                "jcr:primaryType": "cond:SingleCondition",
+                "comparator": "greater or equal",
+                "operandA": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    "frontDoor/scope/institutions"
+                  ],
+                  "source": "answer",
+                  "aggregate": "count"
+                },
+                "operandB": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    3
+                  ]
+                }
+              }
+            },
+            "condition3": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/scope/registryOnly"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  false
+                ]
+              }
+            }
+          },
+          "condition2": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/leadSite/prospective"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                false
+              ]
+            }
+          }
+        },
+        "transfer": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-26",
+          "text": "Will human data or human materials be transferred between institutions for research that is not part of an active, prospective clinical trial?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1
+        },
+        "collaboration": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-27",
+          "text": "Is the transfer part of a collaboration between all of the parties involved?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/retrospective/transfer"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                true
+              ]
+            }
+          }
+        },
+        "recipientStudy": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-28",
+          "text": "Is the transfer being done so the recipient can carry out its own study?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/retrospective/collaboration"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                false
+              ]
+            }
+          }
+        },
+        "feeForService": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-29",
+          "text": "Is the transfer being done so the recipient can provide a service related to the data or materials, for a fee?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/retrospective/recipientStudy"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                false
+              ]
+            }
+          }
+        },
+        "serviceRequester": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-30",
+          "text": "Which institution is requesting the service?",
+          "dataType": "text",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "option1": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "baycrest",
+            "label": "Baycrest"
+          },
+          "option2": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "camh",
+            "label": "Centre for Addiction and Mental Health"
+          },
+          "option3": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "holland-bloorview",
+            "label": "Holland Bloorview Kids Rehabilitation Hospital"
+          },
+          "option4": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "humber-river",
+            "label": "Humber River Health"
+          },
+          "option5": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "michael-garron",
+            "label": "Michael Garron Hospital"
+          },
+          "option6": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "north-york-general",
+            "label": "North York General Hospital"
+          },
+          "option7": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "scarborough-health",
+            "label": "Scarborough Health Network"
+          },
+          "option8": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sinai-health",
+            "label": "Sinai Health"
+          },
+          "option9": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sickkids",
+            "label": "The Hospital for Sick Children"
+          },
+          "option10": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "sunnybrook",
+            "label": "Sunnybrook Health Sciences Centre"
+          },
+          "option11": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "trillium",
+            "label": "Trillium Health Partners"
+          },
+          "option12": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "unity-health",
+            "label": "Unity Health Toronto"
+          },
+          "option13": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "uhn",
+            "label": "University Health Network"
+          },
+          "option14": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "u-of-t",
+            "label": "University of Toronto"
+          },
+          "option15": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "womens-college",
+            "label": "Women's College Hospital"
+          },
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/retrospective/feeForService"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                true
+              ]
+            }
+          }
+        }
+      },
+      "visiting": {
+        "jcr:primaryType": "sch:Section",
+        "title": "Visiting personnel",
+        "cond:condition": {
+          "jcr:primaryType": "cond:ConditionGroup",
+          "requireAll": true,
+          "condition1": {
+            "jcr:primaryType": "cond:ConditionGroup",
+            "requireAll": true,
+            "condition1": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/scope/acknowledgement"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "research"
+                ]
+              }
+            },
+            "condition2": {
+              "jcr:primaryType": "cond:ConditionGroup",
+              "requireAll": false,
+              "condition1": {
+                "jcr:primaryType": "cond:ConditionGroup",
+                "requireAll": true,
+                "condition1": {
+                  "jcr:primaryType": "cond:SingleCondition",
+                  "comparator": "greater or equal",
+                  "operandA": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "frontDoor/scope/institutions"
+                    ],
+                    "source": "answer",
+                    "aggregate": "count"
+                  },
+                  "operandB": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      2
+                    ]
+                  }
+                },
+                "condition2": {
+                  "jcr:primaryType": "cond:SingleCondition",
+                  "comparator": "excludes",
+                  "operandA": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "frontDoor/scope/institutions"
+                    ],
+                    "source": "answer"
+                  },
+                  "operandB": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "not-tahsn"
+                    ]
+                  }
+                }
+              },
+              "condition2": {
+                "jcr:primaryType": "cond:SingleCondition",
+                "comparator": "greater or equal",
+                "operandA": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    "frontDoor/scope/institutions"
+                  ],
+                  "source": "answer",
+                  "aggregate": "count"
+                },
+                "operandB": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    3
+                  ]
+                }
+              }
+            },
+            "condition3": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/scope/registryOnly"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  false
+                ]
+              }
+            }
+          },
+          "condition2": {
+            "jcr:primaryType": "cond:ConditionGroup",
+            "requireAll": false,
+            "condition1": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/leadSite/prospective"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  false
+                ]
+              }
+            },
+            "condition2": {
+              "jcr:primaryType": "cond:ConditionGroup",
+              "requireAll": false,
+              "condition1": {
+                "jcr:primaryType": "cond:SingleCondition",
+                "comparator": "equals",
+                "operandA": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    "frontDoor/prospective/thirdPartyPharma"
+                  ],
+                  "source": "answer"
+                },
+                "operandB": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    false
+                  ]
+                }
+              },
+              "condition2": {
+                "jcr:primaryType": "cond:SingleCondition",
+                "comparator": "equals",
+                "operandA": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    "frontDoor/prospective/pharmaSponsor"
+                  ],
+                  "source": "answer"
+                },
+                "operandB": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    false
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "visitingPersonnel": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-31",
+          "text": "Will anyone from one TAHSN institution be working at another TAHSN institution for this study?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1
+        },
+        "healthRecords": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-32",
+          "text": "Will they access electronic health records (EHR or EMR) at the institution they are visiting?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/visiting/visitingPersonnel"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                true
+              ]
+            }
+          }
+        }
+      },
+      "funding": {
+        "jcr:primaryType": "sch:Section",
+        "title": "Funding",
+        "cond:condition": {
+          "jcr:primaryType": "cond:ConditionGroup",
+          "requireAll": true,
+          "condition1": {
+            "jcr:primaryType": "cond:ConditionGroup",
+            "requireAll": true,
+            "condition1": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/scope/acknowledgement"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "research"
+                ]
+              }
+            },
+            "condition2": {
+              "jcr:primaryType": "cond:ConditionGroup",
+              "requireAll": false,
+              "condition1": {
+                "jcr:primaryType": "cond:ConditionGroup",
+                "requireAll": true,
+                "condition1": {
+                  "jcr:primaryType": "cond:SingleCondition",
+                  "comparator": "greater or equal",
+                  "operandA": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "frontDoor/scope/institutions"
+                    ],
+                    "source": "answer",
+                    "aggregate": "count"
+                  },
+                  "operandB": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      2
+                    ]
+                  }
+                },
+                "condition2": {
+                  "jcr:primaryType": "cond:SingleCondition",
+                  "comparator": "excludes",
+                  "operandA": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "frontDoor/scope/institutions"
+                    ],
+                    "source": "answer"
+                  },
+                  "operandB": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "not-tahsn"
+                    ]
+                  }
+                }
+              },
+              "condition2": {
+                "jcr:primaryType": "cond:SingleCondition",
+                "comparator": "greater or equal",
+                "operandA": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    "frontDoor/scope/institutions"
+                  ],
+                  "source": "answer",
+                  "aggregate": "count"
+                },
+                "operandB": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    3
+                  ]
+                }
+              }
+            },
+            "condition3": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/scope/registryOnly"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  false
+                ]
+              }
+            }
+          },
+          "condition2": {
+            "jcr:primaryType": "cond:ConditionGroup",
+            "requireAll": false,
+            "condition1": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/leadSite/prospective"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  false
+                ]
+              }
+            },
+            "condition2": {
+              "jcr:primaryType": "cond:ConditionGroup",
+              "requireAll": false,
+              "condition1": {
+                "jcr:primaryType": "cond:SingleCondition",
+                "comparator": "equals",
+                "operandA": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    "frontDoor/prospective/thirdPartyPharma"
+                  ],
+                  "source": "answer"
+                },
+                "operandB": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    false
+                  ]
+                }
+              },
+              "condition2": {
+                "jcr:primaryType": "cond:SingleCondition",
+                "comparator": "equals",
+                "operandA": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    "frontDoor/prospective/pharmaSponsor"
+                  ],
+                  "source": "answer"
+                },
+                "operandB": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    false
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "fundsTransferred": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-33",
+          "text": "Will funds be transferred between participating institutions as part of this study?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1
+        },
+        "fundingSource": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-34",
+          "text": "Where do the funds being transferred come from?",
+          "dataType": "text",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "option1": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "granting-agency",
+            "label": "A granting agency"
+          },
+          "option2": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "pharmaceutical",
+            "label": "A pharmaceutical company"
+          },
+          "option3": {
+            "jcr:primaryType": "sch:AnswerOption",
+            "value": "internal",
+            "label": "Internal institutional sources (such as foundation or research institute funds), or unrestricted funds"
+          },
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/funding/fundsTransferred"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                true
+              ]
+            }
+          }
+        },
+        "cihr": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-35",
+          "text": "Is the Canadian Institutes of Health Research (CIHR) the granting agency?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1,
+          "cond:condition": {
+            "jcr:primaryType": "cond:SingleCondition",
+            "comparator": "equals",
+            "operandA": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "frontDoor/funding/fundingSource"
+              ],
+              "source": "answer"
+            },
+            "operandB": {
+              "jcr:primaryType": "cond:ConditionOperand",
+              "value": [
+                "granting-agency"
+              ]
+            }
+          }
+        }
+      },
+      "digital": {
+        "jcr:primaryType": "sch:Section",
+        "title": "Digital security",
+        "cond:condition": {
+          "jcr:primaryType": "cond:ConditionGroup",
+          "requireAll": true,
+          "condition1": {
+            "jcr:primaryType": "cond:ConditionGroup",
+            "requireAll": true,
+            "condition1": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/scope/acknowledgement"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "research"
+                ]
+              }
+            },
+            "condition2": {
+              "jcr:primaryType": "cond:ConditionGroup",
+              "requireAll": false,
+              "condition1": {
+                "jcr:primaryType": "cond:ConditionGroup",
+                "requireAll": true,
+                "condition1": {
+                  "jcr:primaryType": "cond:SingleCondition",
+                  "comparator": "greater or equal",
+                  "operandA": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "frontDoor/scope/institutions"
+                    ],
+                    "source": "answer",
+                    "aggregate": "count"
+                  },
+                  "operandB": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      2
+                    ]
+                  }
+                },
+                "condition2": {
+                  "jcr:primaryType": "cond:SingleCondition",
+                  "comparator": "excludes",
+                  "operandA": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "frontDoor/scope/institutions"
+                    ],
+                    "source": "answer"
+                  },
+                  "operandB": {
+                    "jcr:primaryType": "cond:ConditionOperand",
+                    "value": [
+                      "not-tahsn"
+                    ]
+                  }
+                }
+              },
+              "condition2": {
+                "jcr:primaryType": "cond:SingleCondition",
+                "comparator": "greater or equal",
+                "operandA": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    "frontDoor/scope/institutions"
+                  ],
+                  "source": "answer",
+                  "aggregate": "count"
+                },
+                "operandB": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    3
+                  ]
+                }
+              }
+            },
+            "condition3": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/scope/registryOnly"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  false
+                ]
+              }
+            }
+          },
+          "condition2": {
+            "jcr:primaryType": "cond:ConditionGroup",
+            "requireAll": false,
+            "condition1": {
+              "jcr:primaryType": "cond:SingleCondition",
+              "comparator": "equals",
+              "operandA": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  "frontDoor/leadSite/prospective"
+                ],
+                "source": "answer"
+              },
+              "operandB": {
+                "jcr:primaryType": "cond:ConditionOperand",
+                "value": [
+                  false
+                ]
+              }
+            },
+            "condition2": {
+              "jcr:primaryType": "cond:ConditionGroup",
+              "requireAll": false,
+              "condition1": {
+                "jcr:primaryType": "cond:SingleCondition",
+                "comparator": "equals",
+                "operandA": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    "frontDoor/prospective/thirdPartyPharma"
+                  ],
+                  "source": "answer"
+                },
+                "operandB": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    false
+                  ]
+                }
+              },
+              "condition2": {
+                "jcr:primaryType": "cond:SingleCondition",
+                "comparator": "equals",
+                "operandA": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    "frontDoor/prospective/pharmaSponsor"
+                  ],
+                  "source": "answer"
+                },
+                "operandB": {
+                  "jcr:primaryType": "cond:ConditionOperand",
+                  "value": [
+                    false
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "thirdPartySoftware": {
+          "jcr:primaryType": "sch:Question",
+          "specificationId": "FD-36",
+          "text": "Will third-party software, digital tools or technology be installed or run inside the secure network (behind the firewall) of more than one participating institution?",
+          "dataType": "boolean",
+          "minAnswers": 1,
+          "maxAnswers": 1
+        }
+      }
+    }
+  }
+}
