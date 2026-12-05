@@ -1,0 +1,64 @@
+# To get started with Dependabot version updates, you'll need to specify which
+# package ecosystems to update and where the package manifests are located.
+# Please see the documentation for all configuration options:
+# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      java-dependencies-minor-updates:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+  - package-ecosystem: "npm"
+    directories:
+      - "/aggregated-frontend/src/main/frontend"
+      - "/integration-tests/src/test/e2e"
+    schedule:
+      interval: "weekly"
+    groups:
+      js-dependencies-minor-updates:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/packaging/docker"
+    schedule:
+      interval: "weekly"
+  # The base image of the mail server tools/deploy builds.
+  - package-ecosystem: "docker"
+    directory: "/tools/deploy/mailcatcher"
+    schedule:
+      interval: "weekly"
+  # The base image of the Docling document parser.
+  - package-ecosystem: "docker"
+    directory: "/modules/documents/processing"
+    schedule:
+      interval: "weekly"
+  # The Docling parser's Python dependencies, pinned in its requirements.txt. Bumping Docling
+  # changes the model weights baked into the image, so these land one pull request at a time.
+  - package-ecosystem: "pip"
+    directory: "/modules/documents/processing"
+    schedule:
+      interval: "weekly"
+  # The companion images tools/deploy/generate_compose.py deploys alongside IAP. They are pinned
+  # in a Compose file that is never run, purely so that they are somewhere Dependabot can see and
+  # edit them -- the generator reads its versions back out of it. See tools/deploy/images/.
+  - package-ecosystem: "docker-compose"
+    directory: "/tools/deploy/images"
+    schedule:
+      interval: "weekly"
