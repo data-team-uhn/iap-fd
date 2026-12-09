@@ -361,6 +361,44 @@ digital = section("Digital security", {
         "network (behind the firewall) of more than one participating institution?"),
 }, condition=after_transfers)
 
+# --- The protocol ----------------------------------------------------------------------------------------------
+
+# Its label ends the sentences extraction tells the submitter, such as "The study protocol is missing, please upload
+# it" and "Unable to identify the study protocol"
+protocol = {
+    "jcr:primaryType": "sch:DocumentRequirement",
+    "label": "study protocol",
+    "description": "The study protocol, or for non-clinical work the scope of work or the research plan, as a PDF "
+    "or Word document.",
+    "acceptedFileTypes": [
+        "application/pdf",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application/msword",
+    ],
+    "required": True,
+}
+
+# Asked as soon as the protocol is parsed, with the protocol structure IAP shares as reference. The front door's
+# workflow waits for the verdict at a message event of the same name, and a sure no ends the request there.
+is_protocol = {
+    "jcr:primaryType": "sch:ValidationRequirement",
+    "label": "Is this a study protocol?",
+    "description": "Checked from the uploaded document.",
+    "document": "protocol",
+    "confidenceThreshold": 0.7,
+    "templatePath": "/libs/iap/extractionTemplates/studyProtocol.md",
+    "prompt": "Decide whether this document is a research study protocol, or for non-clinical work a scope of work "
+    "or a research plan. Use the protocol structure reference given above these instructions as domain knowledge. "
+    "A protocol describes a study that is planned or underway; its structure covers a substantial part of that "
+    "reference: background or rationale, objectives, design or methods, participants or data sources, and usually "
+    "safety, statistics, ethics or consent, references. Order and naming vary; a document does not need every "
+    "section to qualify, and abbreviated protocols and protocol synopses count. Not protocols: informed-consent "
+    "forms, blank questionnaires or surveys, budgets, contracts and agreements, CVs, ethics-board letters or "
+    "approvals, administrative letters, operating manuals, and published papers. Judge what the document IS, not "
+    "what it mentions: a consent form that refers to the study protocol is still a consent form. Do not guess: if "
+    "you cannot tell safely, report that the answer was not found.",
+}
+
 schema = {
     "jcr:primaryType": "sch:Schema",
     "title": "Multi-centre agreement front door",
@@ -368,12 +406,16 @@ schema = {
         "jcr:primaryType": "sch:SchemaVersion",
         "version": "1.0",
         "tags": ["active"],
+        "jcr:reference:workflow": "/Workflows/frontDoor/v1",
         "description": "The questions that decide whether a study across TAHSN institutions falls under the "
         "multi-centre agreement, and what its implementing letter needs.",
+        "protocol": protocol,
+        "is_protocol": is_protocol,
         FORM: {
             "jcr:primaryType": "sch:FormRequirement",
             "label": "Front door",
             "description": "Tell us about the study, so that it reaches the right reviews.",
+            "documents": ["protocol"],
             "scope": scope,
             "leadSite": lead_site,
             "prospective": prospective,
@@ -385,6 +427,7 @@ schema = {
     },
 }
 
-with open(sys.argv[1], "w", encoding="utf-8") as output:
+# LF on every platform, as the repository keeps it
+with open(sys.argv[1], "w", encoding="utf-8", newline="\n") as output:
     json.dump(schema, output, indent=2, ensure_ascii=False)
     output.write("\n")

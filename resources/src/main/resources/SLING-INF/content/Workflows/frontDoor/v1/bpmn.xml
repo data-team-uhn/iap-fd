@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copyright 2026 DATA @ UHN. See the NOTICE file
+  distributed with this work for additional information
+  regarding copyright ownership.
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:iap="https://iap.uhndata.io/bpmn"
+                  xmlns:sv="http://www.jcp.org/jcr/sv/1.0"
+                  id="frontDoorDefinitions"
+                  targetNamespace="https://iap.uhndata.io/fd/frontDoor">
+  <!-- What the extraction job sends once it has checked the upload: the validation's name -->
+  <bpmn:message id="protocolChecked" name="is_protocol" />
+  <bpmn:process id="frontDoor" name="Multi-centre agreement front door" isExecutable="true">
+    <bpmn:startEvent id="created" name="Request started">
+      <bpmn:outgoing>toCheckProtocol</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="toCheckProtocol" sourceRef="created" targetRef="is_protocol" />
+    <bpmn:intermediateCatchEvent id="is_protocol" iap:performers="iap-extraction" name="Study protocol checked">
+      <bpmn:incoming>toCheckProtocol</bpmn:incoming>
+      <bpmn:outgoing>toIsProtocol</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="protocolCheckedDefinition" messageRef="protocolChecked" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="toIsProtocol" sourceRef="is_protocol" targetRef="isProtocol" />
+    <!-- Only a sure no stops the request: an unsure verdict goes on, and the submitter answers by hand what the
+         protocol could not tell -->
+    <bpmn:exclusiveGateway id="isProtocol" default="toComplete" name="Is it a study protocol?">
+      <bpmn:incoming>toIsProtocol</bpmn:incoming>
+      <bpmn:outgoing>toNotAProtocol</bpmn:outgoing>
+      <bpmn:outgoing>toComplete</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="toNotAProtocol" name="Surely not" sourceRef="isProtocol" targetRef="notAProtocol">
+      <bpmn:extensionElements>
+        <sv:node sv:name="cond:condition">
+          <sv:property sv:name="jcr:primaryType" sv:type="Name">
+            <sv:value>cond:SingleCondition</sv:value>
+          </sv:property>
+          <sv:property sv:name="comparator" sv:type="String">
+            <sv:value>equals</sv:value>
+          </sv:property>
+          <sv:node sv:name="operandA">
+            <sv:property sv:name="jcr:primaryType" sv:type="Name">
+              <sv:value>cond:ConditionOperand</sv:value>
+            </sv:property>
+            <sv:property sv:name="source" sv:type="String">
+              <sv:value>validation</sv:value>
+            </sv:property>
+            <sv:property sv:name="value" sv:type="String" sv:multiple="true">
+              <sv:value>is_protocol</sv:value>
+            </sv:property>
+          </sv:node>
+          <sv:node sv:name="operandB">
+            <sv:property sv:name="jcr:primaryType" sv:type="Name">
+              <sv:value>cond:ConditionOperand</sv:value>
+            </sv:property>
+            <sv:property sv:name="value" sv:type="String" sv:multiple="true">
+              <sv:value>no</sv:value>
+            </sv:property>
+          </sv:node>
+        </sv:node>
+      </bpmn:extensionElements>
+    </bpmn:sequenceFlow>
+    <bpmn:endEvent id="notAProtocol" name="Not a study protocol">
+      <bpmn:incoming>toNotAProtocol</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="toComplete" sourceRef="isProtocol" targetRef="complete" />
+    <!-- The researcher checks what was read out of the protocol, answers the rest, and sends it -->
+    <bpmn:userTask id="complete" iap:performers="@creator" name="Send to the front door">
+      <bpmn:incoming>toComplete</bpmn:incoming>
+      <bpmn:incoming>toCompleteAgain</bpmn:incoming>
+      <bpmn:outgoing>toCanSend</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="toCanSend" sourceRef="complete" targetRef="canSend" />
+    <bpmn:exclusiveGateway id="canSend" default="toMarkSubmitted" name="Can it be sent?">
+      <bpmn:incoming>toCanSend</bpmn:incoming>
+      <bpmn:outgoing>toCompleteAgain</bpmn:outgoing>
+      <bpmn:outgoing>toMarkSubmitted</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="toCompleteAgain" name="The protocol was rejected, or something is missing" sourceRef="canSend" targetRef="complete">
+      <bpmn:extensionElements>
+        <sv:node sv:name="cond:condition">
+          <sv:property sv:name="jcr:primaryType" sv:type="Name">
+            <sv:value>cond:ConditionGroup</sv:value>
+          </sv:property>
+          <sv:property sv:name="requireAll" sv:type="Boolean">
+            <sv:value>false</sv:value>
+          </sv:property>
+          <sv:node sv:name="protocolRejected">
+            <sv:property sv:name="jcr:primaryType" sv:type="Name">
+              <sv:value>cond:SingleCondition</sv:value>
+            </sv:property>
+            <sv:property sv:name="comparator" sv:type="String">
+              <sv:value>equals</sv:value>
+            </sv:property>
+            <sv:node sv:name="operandA">
+              <sv:property sv:name="jcr:primaryType" sv:type="Name">
+                <sv:value>cond:ConditionOperand</sv:value>
+              </sv:property>
+              <sv:property sv:name="source" sv:type="String">
+                <sv:value>validation</sv:value>
+              </sv:property>
+              <sv:property sv:name="value" sv:type="String" sv:multiple="true">
+                <sv:value>is_protocol</sv:value>
+              </sv:property>
+            </sv:node>
+            <sv:node sv:name="operandB">
+              <sv:property sv:name="jcr:primaryType" sv:type="Name">
+                <sv:value>cond:ConditionOperand</sv:value>
+              </sv:property>
+              <sv:property sv:name="value" sv:type="String" sv:multiple="true">
+                <sv:value>no</sv:value>
+              </sv:property>
+            </sv:node>
+          </sv:node>
+          <sv:node sv:name="incomplete">
+            <sv:property sv:name="jcr:primaryType" sv:type="Name">
+              <sv:value>cond:SingleCondition</sv:value>
+            </sv:property>
+            <sv:property sv:name="comparator" sv:type="String">
+              <sv:value>includes</sv:value>
+            </sv:property>
+            <sv:node sv:name="operandA">
+              <sv:property sv:name="jcr:primaryType" sv:type="Name">
+                <sv:value>cond:ConditionOperand</sv:value>
+              </sv:property>
+              <sv:property sv:name="source" sv:type="String">
+                <sv:value>tags</sv:value>
+              </sv:property>
+            </sv:node>
+            <sv:node sv:name="operandB">
+              <sv:property sv:name="jcr:primaryType" sv:type="Name">
+                <sv:value>cond:ConditionOperand</sv:value>
+              </sv:property>
+              <sv:property sv:name="value" sv:type="String" sv:multiple="true">
+                <sv:value>incomplete</sv:value>
+              </sv:property>
+            </sv:node>
+          </sv:node>
+        </sv:node>
+      </bpmn:extensionElements>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="toMarkSubmitted" sourceRef="canSend" targetRef="markSubmitted" />
+    <bpmn:serviceTask id="markSubmitted" name="Mark it submitted">
+      <bpmn:extensionElements>
+        <iap:addTag tag="submitted" replaceExisting="true" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>toMarkSubmitted</bpmn:incoming>
+      <bpmn:outgoing>toSent</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="toSent" sourceRef="markSubmitted" targetRef="sent" />
+    <bpmn:endEvent id="sent" name="Sent to the front door">
+      <bpmn:incoming>toSent</bpmn:incoming>
+    </bpmn:endEvent>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="frontDoorDiagram">
+    <bpmndi:BPMNPlane id="frontDoorPlane" bpmnElement="frontDoor">
+      <bpmndi:BPMNShape id="createdShape" bpmnElement="created">
+        <dc:Bounds x="160" y="180" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="136" y="223" width="84" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="is_protocolShape" bpmnElement="is_protocol">
+        <dc:Bounds x="282" y="180" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="250" y="223" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="isProtocolShape" bpmnElement="isProtocol" isMarkerVisible="true">
+        <dc:Bounds x="400" y="173" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="370" y="143" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="notAProtocolShape" bpmnElement="notAProtocol">
+        <dc:Bounds x="407" y="300" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="372" y="343" width="106" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="completeShape" bpmnElement="complete">
+        <dc:Bounds x="500" y="158" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="canSendShape" bpmnElement="canSend" isMarkerVisible="true">
+        <dc:Bounds x="650" y="173" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="635" y="230" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="markSubmittedShape" bpmnElement="markSubmitted">
+        <dc:Bounds x="750" y="158" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sentShape" bpmnElement="sent">
+        <dc:Bounds x="900" y="180" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="862" y="223" width="112" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="toCheckProtocolEdge" bpmnElement="toCheckProtocol">
+        <di:waypoint x="196" y="198" />
+        <di:waypoint x="282" y="198" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="toIsProtocolEdge" bpmnElement="toIsProtocol">
+        <di:waypoint x="318" y="198" />
+        <di:waypoint x="400" y="198" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="toNotAProtocolEdge" bpmnElement="toNotAProtocol">
+        <di:waypoint x="425" y="223" />
+        <di:waypoint x="425" y="300" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="432" y="255" width="52" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="toCompleteEdge" bpmnElement="toComplete">
+        <di:waypoint x="450" y="198" />
+        <di:waypoint x="500" y="198" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="toCanSendEdge" bpmnElement="toCanSend">
+        <di:waypoint x="600" y="198" />
+        <di:waypoint x="650" y="198" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="toCompleteAgainEdge" bpmnElement="toCompleteAgain">
+        <di:waypoint x="675" y="173" />
+        <di:waypoint x="675" y="110" />
+        <di:waypoint x="550" y="110" />
+        <di:waypoint x="550" y="158" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="520" y="80" width="190" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="toMarkSubmittedEdge" bpmnElement="toMarkSubmitted">
+        <di:waypoint x="700" y="198" />
+        <di:waypoint x="750" y="198" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="toSentEdge" bpmnElement="toSent">
+        <di:waypoint x="850" y="198" />
+        <di:waypoint x="900" y="198" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

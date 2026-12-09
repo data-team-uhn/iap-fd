@@ -28,7 +28,7 @@
   <artifactId>iap-fd-resources</artifactId>
   <packaging>bundle</packaging>
   <name>IAP Front Door - Resources</name>
-  <description>The front door's content: its schema, and the extensions placing its widgets and views on IAP's pages.</description>
+  <description>The front door's content: its schema and workflow, and the extensions placing its widgets and views on IAP's pages.</description>
 
   <build>
     <plugins>
@@ -41,7 +41,8 @@
             <Include-Resource>{maven-resources}</Include-Resource>
             <Sling-Initial-Content>
               SLING-INF/content/Extensions/;path:=/Extensions/;overwriteProperties:=true;uninstall:=true,
-              SLING-INF/content/Schemas/;path:=/Schemas/;overwriteProperties:=true;uninstall:=true,
+              SLING-INF/content/Workflows/;path:=/Workflows/;overwriteProperties:=true;uninstall:=true;ignoreImportProviders:="xml",
+              SLING-INF/content/Schemas/;path:=/Schemas/;overwriteProperties:=true;uninstall:=true;ignoreImportProviders:="xml",
             </Sling-Initial-Content>
           </instructions>
         </configuration>
