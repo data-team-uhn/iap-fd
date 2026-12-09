@@ -58,11 +58,14 @@ AT_LEAST_ONE = (1, 0)
 ANY_NUMBER = (0, 0)
 
 
-def question(spec, text, data_type="text", options=(), answers=ONE, condition=None, description=None):
+def question(spec, text, data_type="text", options=(), answers=ONE, condition=None, description=None,
+             limited_to=None):
     node = {"jcr:primaryType": "sch:Question", "specificationId": spec, "text": text, "dataType": data_type,
             "minAnswers": answers[0], "maxAnswers": answers[1]}
     if description:
         node["description"] = description
+    if limited_to:
+        node["limitedTo"] = limited_to
     for index, (value, label) in enumerate(options):
         node[f"option{index + 1}"] = option(value, label)
     if condition:
@@ -74,8 +77,10 @@ def yes_no(spec, text, **kwargs):
     return question(spec, text, "boolean", **kwargs)
 
 
-def institution(spec, text, extra=(), **kwargs):
-    return question(spec, text, options=TAHSN + list(extra), **kwargs)
+# An institution picker offers the institutions FD-02 picked, and any extra option FD-02 does not offer
+def institution(spec, text, extra=(), among_participants=True, **kwargs):
+    limited_to = f"{FORM}/{INSTITUTIONS}" if among_participants else None
+    return question(spec, text, options=TAHSN + list(extra), limited_to=limited_to, **kwargs)
 
 
 def section(title, items, description=None, condition=None):
@@ -177,7 +182,7 @@ scope = section("Scope", {
         answered(ACKNOWLEDGED, "qi-qa")),
     "institutions": institution(
         "FD-02", "Which institutions will take part in this study? Select all that apply.",
-        extra=[NOT_TAHSN], answers=AT_LEAST_ONE, condition=RESEARCH),
+        extra=[NOT_TAHSN], answers=AT_LEAST_ONE, condition=RESEARCH, among_participants=False),
     "singleInstitution": exit_section(
         "A study with fewer than two TAHSN institutions goes through each institution's standard research "
         "review.", all_of(RESEARCH, FEWER_THAN_TWO_TAHSN)),
@@ -289,7 +294,7 @@ prospective = section("Prospective study", {
     "serviceInstitution": institution(
         "FD-20", "Which institution is providing the research support service for a fee?",
         condition=any_of(compare(IN_PROSPECTIVE + "roles/feeForService", "is not empty"),
-                         answered(IN_PROSPECTIVE + "authorship", "author"))),
+                         answered(IN_PROSPECTIVE + "authorship", "author")), among_participants=False),
     "servicePerformer": yes_no(
         "FD-21", "Is that institution also the party that will perform the service?",
         condition=compare(IN_PROSPECTIVE + "serviceInstitution", "is not empty")),
@@ -324,7 +329,7 @@ retrospective = section("Transfer of data and materials", {
         "materials, for a fee?", condition=answered(IN_RETROSPECTIVE + "recipientStudy", False)),
     "serviceRequester": institution(
         "FD-30", "Which institution is requesting the service?",
-        condition=answered(IN_RETROSPECTIVE + "feeForService", True)),
+        condition=answered(IN_RETROSPECTIVE + "feeForService", True), among_participants=False),
 }, condition=all_of(IN_SCOPE, answered(ENROLMENT, False)))
 
 # Once the transfer questions are reached without an exit: a retrospective study, or a prospective one past its
