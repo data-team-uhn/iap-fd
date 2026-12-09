@@ -561,6 +561,7 @@
           "dataType": "text",
           "minAnswers": 1,
           "maxAnswers": 1,
+          "limitedTo": "frontDoor/scope/institutions",
           "option1": {
             "jcr:primaryType": "sch:AnswerOption",
             "value": "baycrest",
@@ -687,6 +688,7 @@
           "dataType": "text",
           "minAnswers": 1,
           "maxAnswers": 1,
+          "limitedTo": "frontDoor/scope/institutions",
           "option1": {
             "jcr:primaryType": "sch:AnswerOption",
             "value": "baycrest",
@@ -788,6 +790,7 @@
           "minAnswers": 1,
           "maxAnswers": 1,
           "description": "Choose Not decided yet if there is no agreement yet.",
+          "limitedTo": "frontDoor/scope/institutions",
           "option1": {
             "jcr:primaryType": "sch:AnswerOption",
             "value": "baycrest",
@@ -1267,6 +1270,7 @@
           "dataType": "text",
           "minAnswers": 1,
           "maxAnswers": 1,
+          "limitedTo": "frontDoor/scope/institutions",
           "option1": {
             "jcr:primaryType": "sch:AnswerOption",
             "value": "baycrest",
@@ -1392,6 +1396,7 @@
           "dataType": "text",
           "minAnswers": 1,
           "maxAnswers": 1,
+          "limitedTo": "frontDoor/scope/institutions",
           "option1": {
             "jcr:primaryType": "sch:AnswerOption",
             "value": "baycrest",
@@ -1583,6 +1588,7 @@
           "dataType": "text",
           "minAnswers": 1,
           "maxAnswers": 1,
+          "limitedTo": "frontDoor/scope/institutions",
           "option1": {
             "jcr:primaryType": "sch:AnswerOption",
             "value": "baycrest",
@@ -1683,6 +1689,7 @@
           "dataType": "text",
           "minAnswers": 1,
           "maxAnswers": 1,
+          "limitedTo": "frontDoor/scope/institutions",
           "option1": {
             "jcr:primaryType": "sch:AnswerOption",
             "value": "baycrest",
@@ -1825,6 +1832,7 @@
             "dataType": "text",
             "minAnswers": 0,
             "maxAnswers": 0,
+            "limitedTo": "frontDoor/scope/institutions",
             "option1": {
               "jcr:primaryType": "sch:AnswerOption",
               "value": "baycrest",
@@ -1913,6 +1921,7 @@
             "dataType": "text",
             "minAnswers": 0,
             "maxAnswers": 0,
+            "limitedTo": "frontDoor/scope/institutions",
             "option1": {
               "jcr:primaryType": "sch:AnswerOption",
               "value": "baycrest",
@@ -2001,6 +2010,7 @@
             "dataType": "text",
             "minAnswers": 0,
             "maxAnswers": 0,
+            "limitedTo": "frontDoor/scope/institutions",
             "option1": {
               "jcr:primaryType": "sch:AnswerOption",
               "value": "baycrest",
@@ -2089,6 +2099,7 @@
             "dataType": "text",
             "minAnswers": 0,
             "maxAnswers": 0,
+            "limitedTo": "frontDoor/scope/institutions",
             "option1": {
               "jcr:primaryType": "sch:AnswerOption",
               "value": "baycrest",
@@ -2177,6 +2188,7 @@
             "dataType": "text",
             "minAnswers": 0,
             "maxAnswers": 0,
+            "limitedTo": "frontDoor/scope/institutions",
             "option1": {
               "jcr:primaryType": "sch:AnswerOption",
               "value": "baycrest",
@@ -2265,6 +2277,7 @@
             "dataType": "text",
             "minAnswers": 0,
             "maxAnswers": 0,
+            "limitedTo": "frontDoor/scope/institutions",
             "option1": {
               "jcr:primaryType": "sch:AnswerOption",
               "value": "baycrest",
