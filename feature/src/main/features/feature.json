@@ -26,5 +26,15 @@
       "id":"${project.groupId}:iap-fd-resources:${project.version}",
       "start-order":"30"
     }
-  ]
+  ],
+  "configurations": {
+    "org.apache.sling.jcr.repoinit.RepositoryInitializer~iap-fd": {
+      "scripts": [
+        // The people who follow every study submitted at the institution. Only its members are offered the navigator
+        // persona, and the front door's workflow lets it read a study once the study is submitted, never its drafts.
+        // Who belongs to it is a deployment's business.
+        "create group iap-navigators"
+      ]
+    }
+  }
 }
