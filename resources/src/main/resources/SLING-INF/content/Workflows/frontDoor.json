@@ -1,0 +1,12 @@
+{
+  "jcr:primaryType": "wf:WorkflowDefinition",
+  "title": "Multi-centre agreement front door",
+  "systemWorkflow": false,
+  "v1": {
+    "jcr:primaryType": "wf:WorkflowVersion",
+    "version": "1.0",
+    "bpmnAuthoritative": true,
+    "tags": ["active"],
+    "description": "A researcher uploads the study protocol, which is first checked to be one, checks what was read out of it into the front door's questions, answers the rest, and sends the request."
+  }
+}
