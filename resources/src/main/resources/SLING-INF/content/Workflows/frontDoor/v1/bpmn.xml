@@ -161,9 +161,20 @@
         <iap:addTag tag="submitted" replaceExisting="true" />
       </bpmn:extensionElements>
       <bpmn:incoming>toMarkSubmitted</bpmn:incoming>
+      <bpmn:outgoing>toOpenToNavigators</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="toOpenToNavigators" sourceRef="markSubmitted" targetRef="openToNavigators" />
+    <!-- The navigators follow every study submitted, so they may read it from here on; never while it was a draft -->
+    <bpmn:serviceTask id="openToNavigators" name="Open it to the navigators">
+      <bpmn:extensionElements>
+        <iap:grantRead>
+          <iap:principals>iap-navigators</iap:principals>
+        </iap:grantRead>
+      </bpmn:extensionElements>
+      <bpmn:incoming>toOpenToNavigators</bpmn:incoming>
       <bpmn:outgoing>toSent</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:sequenceFlow id="toSent" sourceRef="markSubmitted" targetRef="sent" />
+    <bpmn:sequenceFlow id="toSent" sourceRef="openToNavigators" targetRef="sent" />
     <bpmn:endEvent id="sent" name="Sent to the front door">
       <bpmn:incoming>toSent</bpmn:incoming>
     </bpmn:endEvent>
@@ -206,10 +217,13 @@
       <bpmndi:BPMNShape id="markSubmittedShape" bpmnElement="markSubmitted">
         <dc:Bounds x="750" y="158" width="100" height="80" />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="openToNavigatorsShape" bpmnElement="openToNavigators">
+        <dc:Bounds x="900" y="158" width="100" height="80" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="sentShape" bpmnElement="sent">
-        <dc:Bounds x="900" y="180" width="36" height="36" />
+        <dc:Bounds x="1050" y="180" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="862" y="223" width="112" height="14" />
+          <dc:Bounds x="1012" y="223" width="112" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="toCheckProtocolEdge" bpmnElement="toCheckProtocol">
@@ -248,9 +262,13 @@
         <di:waypoint x="700" y="198" />
         <di:waypoint x="750" y="198" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="toSentEdge" bpmnElement="toSent">
+      <bpmndi:BPMNEdge id="toOpenToNavigatorsEdge" bpmnElement="toOpenToNavigators">
         <di:waypoint x="850" y="198" />
         <di:waypoint x="900" y="198" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="toSentEdge" bpmnElement="toSent">
+        <di:waypoint x="1000" y="198" />
+        <di:waypoint x="1050" y="198" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
