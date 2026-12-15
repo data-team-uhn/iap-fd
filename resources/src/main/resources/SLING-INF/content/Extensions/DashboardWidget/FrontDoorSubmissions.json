@@ -1,0 +1,30 @@
+{
+  "jcr:primaryType": "ext:Extension",
+  "ext:pointId": "iap/dashboard/widget",
+  // In place of the one IAP ships, which offers every kind of submission and lists them under the schema they follow,
+  // and of the review queue IAP shows every persona: nobody reviews on the front door, so the submissions, or for a
+  // navigator the studies, are the one list on the dashboard
+  "ext:replaces": ["/Extensions/DashboardWidget/MySubmissions", "/Extensions/DashboardWidget/MyReviewQueue"],
+  "ext:name": "Submissions",
+  "ext:subtitle": "The submissions you created",
+  "ext:renderURL": "asset:iap-submissions.MySubmissionsWidget.js",
+  "defaultOrder": 1,
+  // As tall as the window leaves it on a wide screen, scrolling what it lists
+  "ext:widgetFill": true,
+  "ext:widgetWidth": "wide",
+  // The widget draws its own header, with the action that raises a submission on the line of the title
+  "ext:widgetHideHeader": true,
+  // A research study is the one thing the front door takes, so there is no kind to choose
+  "ext:schema": "/Schemas/frontDoor/v1",
+  "ext:hideToolbar": true,
+  "ext:columns": ["title", "tags", "approvals", "updated", "actions"],
+  "ext:standingTags": ["draft", "changes-requested", "in-review", "approved"],
+  "ext:standingLabels": ["Drafts", "Waiting on you", "In review", "Approved"],
+  "ext:standingsWaiting": ["changes-requested"],
+  // What somebody who has submitted nothing yet is greeted with, in place of the standings and the list
+  "ext:emptyTitle": "Get an authorization moving",
+  "ext:emptyText": "You haven't submitted a study yet. Upload your study protocol, and the AI suggests answers for you to confirm. Every approval and reviewer question shows up on this page as it happens.",
+  "ext:startName": "Start a study",
+  "ext:startHint": "Have your study protocol ready to upload.",
+  "ext:personas": ["submitter"]
+}

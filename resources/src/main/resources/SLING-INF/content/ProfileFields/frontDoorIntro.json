@@ -1,0 +1,12 @@
+{
+  "jcr:primaryType": "profile:FieldDefinition",
+  "label": "Dashboard introduction",
+  "description": "Hides the introduction at the top of your dashboard. Choose No preference to show it again.",
+  "kind": "preference",
+  "dataType": "text",
+  "allowedValues": ["hidden"],
+  "readableBy": "self",
+  "writableBy": "owner",
+  "category": ["Appearance"],
+  "order": 120
+}

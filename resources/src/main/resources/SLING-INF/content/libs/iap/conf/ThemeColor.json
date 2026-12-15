@@ -1,0 +1,7 @@
+{
+  "jcr:primaryType": "app:Configuration",
+  "pageColor": "#f4f5f7",
+  // The brown of what waits on somebody, and the green of what went well
+  "warningColor": "#8a5410",
+  "successColor": "#1d6a3a"
+}

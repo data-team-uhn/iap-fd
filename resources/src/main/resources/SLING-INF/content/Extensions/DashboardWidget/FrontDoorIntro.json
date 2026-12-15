@@ -1,0 +1,16 @@
+{
+  "jcr:primaryType": "ext:Extension",
+  "ext:pointId": "iap/dashboard/widget",
+  // Names the region of the line for screen readers; the header it would head is hidden
+  "ext:name": "About",
+  "ext:renderURL": "asset:iap-submissions.IntroBannerWidget.js",
+  "defaultOrder": 0,
+  "ext:widgetWidth": "full",
+  "ext:widgetHideHeader": true,
+  "ext:text": "Get institutional authorization for a research study in one place: submit it, answer reviewer questions, and follow every approval as it moves.",
+  // TODO: the page to read more on, once it exists; the line offers no link until then
+  // "ext:readMoreURL": "",
+  // Hiding it is kept in the profile, so it stays hidden on every browser
+  "ext:preference": "frontDoorIntro",
+  "ext:personas": ["submitter"]
+}

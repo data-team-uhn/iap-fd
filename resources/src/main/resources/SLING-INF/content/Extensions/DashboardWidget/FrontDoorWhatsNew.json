@@ -1,0 +1,14 @@
+{
+  "jcr:primaryType": "ext:Extension",
+  "ext:pointId": "iap/dashboard/widget",
+  // In place of the one IAP ships, worded for studies
+  "ext:replaces": ["/Extensions/DashboardWidget/WhatsNew"],
+  "ext:name": "What's new",
+  "ext:subtitle": "What happened lately to your studies",
+  "ext:renderURL": "asset:iap-stored-notifications.WhatsNewWidget.js",
+  "defaultOrder": 2,
+  "ext:widgetFill": true,
+  "ext:widgetHideHeader": true,
+  "ext:emptyMessage": "Nothing new yet. You'll see here when reviewers act on your studies.",
+  "ext:personas": ["submitter"]
+}
