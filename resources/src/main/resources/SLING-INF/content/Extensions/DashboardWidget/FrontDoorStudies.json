@@ -1,0 +1,21 @@
+{
+  "jcr:primaryType": "ext:Extension",
+  "ext:pointId": "iap/dashboard/widget",
+  "ext:name": "Studies",
+  "ext:subtitle": "Every study submitted at the institution",
+  "ext:renderURL": "asset:iap-submissions.MySubmissionsWidget.js",
+  "defaultOrder": 1,
+  "ext:widgetFill": true,
+  "ext:widgetWidth": "wide",
+  "ext:widgetHideHeader": true,
+  // Every study but the drafts, also those in none of the standings. Navigators read a study once the workflow of the
+  // front door has marked it submitted.
+  "ext:scope": "submitted",
+  "ext:hideToolbar": true,
+  "ext:columns": ["title", "submittedBy", "tags", "approvals", "updated"],
+  "ext:standingTags": ["submitted", "in-review", "changes-requested", "approved"],
+  "ext:standingLabels": ["New", "In review", "Changes requested", "Approved"],
+  "ext:emptyTitle": "No studies have been submitted yet",
+  "ext:emptyText": "Studies show up here as soon as a research team submits one. Drafts stay private to their authors until then.",
+  "ext:personas": ["navigator", "administrator"]
+}

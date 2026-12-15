@@ -1,0 +1,5 @@
+{
+  "jcr:primaryType": "app:Configuration",
+  // Nobody reviews on the front door, so nobody is offered to act as a reviewer
+  "personas": "submitter navigator administrator"
+}

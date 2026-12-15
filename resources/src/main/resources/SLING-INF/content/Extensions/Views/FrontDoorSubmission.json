@@ -1,0 +1,8 @@
+{
+  "jcr:primaryType": "ext:Extension",
+  "ext:pointId": "iap/coreUI/view",
+  "ext:replaces": ["/Extensions/Views/Submission"],
+  "ext:name": "Submission",
+  "ext:targetURL": "/Submissions/*",
+  "ext:renderURL": "asset:iap-submissions.SubmissionWorkspace.js?lazy"
+}
