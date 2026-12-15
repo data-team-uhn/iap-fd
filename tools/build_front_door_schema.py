@@ -167,8 +167,8 @@ ROLES = [
 scope = section("Scope", {
     "acknowledgement": question(
         "FD-01", "Is this project a research activity (a study or a service)?",
-        description="This front door is for research activities. A quality improvement or quality assurance "
-        "(QI/QA) project follows a different pathway.",
+        description="If your project is quality improvement or quality assurance (QI/QA), it follows a different "
+        "pathway.",
         options=[("research", "Yes, it is a research activity"),
                  ("qi-qa", "No, it is quality improvement or quality assurance")]),
     "qiQa": section(
@@ -176,14 +176,14 @@ scope = section("Scope", {
         "Quality improvement and quality assurance projects do not go through this front door.",
         answered(ACKNOWLEDGED, "qi-qa")),
     "institutions": institution(
-        "FD-02", "Which institutions will take part in this study? Select all that apply.",
+        "FD-02", "Which institutions will take part in this study?", description="Select all that apply.",
         extra=[NOT_TAHSN], answers=AT_LEAST_ONE, condition=RESEARCH),
     "singleInstitution": exit_section(
         "A study with fewer than two TAHSN institutions goes through each institution's standard research "
         "review.", all_of(RESEARCH, FEWER_THAN_TWO_TAHSN)),
     "registryOnly": yes_no(
         "FD-03", "Is this project only a registry?",
-        description="Select No if it also involves other study activities.",
+        description="Select 'No' if it also involves other study activities.",
         condition=all_of(RESEARCH, AT_LEAST_TWO_TAHSN)),
     "registry": exit_section(
         "A registry goes through the registry governance pathway.",
@@ -206,19 +206,19 @@ lead_site = section("Lead site and enrolment", {
         condition=answered("leadSite/protocolBySingleInstitution", True)),
     "agreedLeadSite": institution(
         "FD-06", "Which institution have the investigators agreed will lead this study?",
-        description="Choose Not decided yet if there is no agreement yet.",
+        description="Choose 'Not decided yet' if there is no agreement yet.",
         extra=[("not-decided", "Not decided yet")],
         condition=answered("leadSite/protocolBySingleInstitution", False)),
     "prospective": yes_no(
         "FD-07", "Will participants be recruited into this study going forward (prospective enrolment)?",
-        description="Select No if the study only uses data or materials that already exist."),
+        description="Select 'No' if the study only uses data or materials that already exist."),
 }, condition=IN_SCOPE)
 
 out_of_scope = "A study testing {} is outside the scope of this front door."
 
 prospective = section("Prospective study", {
     "drug": question(
-        "FD-08", "Will participants be given a drug (a pharmaceutical or biological product) in this study?",
+        "FD-08", "Will participants be given a drug (pharmaceutical or biological product) in this study?",
         description="Choose the option that fits best.",
         options=[("investigational", "Yes, an unapproved or unlicensed drug (investigational product)"),
                  ("off-label", "Yes, an approved drug used differently from its approval (off-label or novel use)"),
@@ -240,7 +240,7 @@ prospective = section("Prospective study", {
         out_of_scope.format("a medical device outside its licensed intended use"),
         answered(IN_PROSPECTIVE + "investigationalDevice", True)),
     "thirdPartyPharma": yes_no(
-        "FD-11", "Is a pharmaceutical company, other than the participating institutions, involved in this "
+        "FD-11", "Is a pharmaceutical company (other than the participating institutions) involved in this "
         "study?",
         description="For example as the sponsor, a funder, or the supplier of the study drug.",
         condition=answered(IN_PROSPECTIVE + "investigationalDevice", False)),
@@ -294,25 +294,25 @@ prospective = section("Prospective study", {
         "FD-21", "Is that institution also the party that will perform the service?",
         condition=compare(IN_PROSPECTIVE + "serviceInstitution", "is not empty")),
     "transfer": yes_no(
-        "FD-22", "Will human data or human materials be transferred between institutions as part of this "
+        "FD-22", "Will human data and/or human materials be transferred between institutions as part of this "
         "clinical trial?", condition=PHARMA_RESOLVED),
     "transferToLead": yes_no(
         "FD-23", "Will data or materials collected from trial participants be sent from the participating "
-        "institutions to the lead institution?", condition=answered(IN_PROSPECTIVE + "transfer", True)),
+        "institutions to the Lead institution?", condition=answered(IN_PROSPECTIVE + "transfer", True)),
     "transferForAnalysis": yes_no(
-        "FD-24", "Will materials be sent from the lead institution to one particular institution, so that it "
+        "FD-24", "Will materials be sent from the Lead institution to one particular institution so that it "
         "can carry out analysis for this study?", condition=answered(IN_PROSPECTIVE + "transferToLead", False)),
     "authorship": question(
-        "FD-25", "Will the investigator at that institution be an author or a non-author contributor?",
-        description="As the ICMJE recommendations on authorship define them.",
+        "FD-25", "Will the investigator at that institution be an author or a non-author contributor, as defined "
+        "by the ICMJE recommendations on authorship?",
         options=[("author", "Author"), ("non-author", "Non-author contributor")],
         condition=answered(IN_PROSPECTIVE + "transferForAnalysis", True)),
 }, condition=all_of(IN_SCOPE, answered(ENROLMENT, True)))
 
 retrospective = section("Transfer of data and materials", {
     "transfer": yes_no(
-        "FD-26", "Will human data or human materials be transferred between institutions for research that is "
-        "not part of an active, prospective clinical trial?"),
+        "FD-26", "Will human data and/or human materials be transferred between institutions for research that "
+        "is not part of an active, prospective clinical trial?"),
     "collaboration": yes_no(
         "FD-27", "Is the transfer part of a collaboration between all of the parties involved?",
         condition=answered(IN_RETROSPECTIVE + "transfer", True)),
@@ -334,9 +334,9 @@ after_transfers = all_of(IN_SCOPE, any_of(answered(ENROLMENT, False), PHARMA_RES
 visiting = section("Visiting personnel", {
     "visitingPersonnel": yes_no(
         "FD-31", "Will anyone from one TAHSN institution be working at another TAHSN institution for this "
-        "study?"),
+        "study (visiting personnel)?"),
     "healthRecords": yes_no(
-        "FD-32", "Will they access electronic health records (EHR or EMR) at the institution they are visiting?",
+        "FD-32", "Will they access electronic health records (EHR/EMR) at the institution they are visiting?",
         condition=answered("visiting/visitingPersonnel", True)),
 }, condition=after_transfers)
 
