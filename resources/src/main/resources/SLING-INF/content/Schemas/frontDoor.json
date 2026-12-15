@@ -22,7 +22,7 @@
           "dataType": "text",
           "minAnswers": 1,
           "maxAnswers": 1,
-          "description": "This front door is for research activities. A quality improvement or quality assurance (QI/QA) project follows a different pathway.",
+          "description": "If your project is quality improvement or quality assurance (QI/QA), it follows a different pathway.",
           "option1": {
             "jcr:primaryType": "sch:AnswerOption",
             "value": "research",
@@ -59,10 +59,11 @@
         "institutions": {
           "jcr:primaryType": "sch:Question",
           "specificationId": "FD-02",
-          "text": "Which institutions will take part in this study? Select all that apply.",
+          "text": "Which institutions will take part in this study?",
           "dataType": "text",
           "minAnswers": 1,
           "maxAnswers": 0,
+          "description": "Select all that apply.",
           "option1": {
             "jcr:primaryType": "sch:AnswerOption",
             "value": "baycrest",
@@ -255,7 +256,7 @@
           "dataType": "boolean",
           "minAnswers": 1,
           "maxAnswers": 1,
-          "description": "Select No if it also involves other study activities.",
+          "description": "Select 'No' if it also involves other study activities.",
           "cond:condition": {
             "jcr:primaryType": "cond:ConditionGroup",
             "requireAll": true,
@@ -787,7 +788,7 @@
           "dataType": "text",
           "minAnswers": 1,
           "maxAnswers": 1,
-          "description": "Choose Not decided yet if there is no agreement yet.",
+          "description": "Choose 'Not decided yet' if there is no agreement yet.",
           "option1": {
             "jcr:primaryType": "sch:AnswerOption",
             "value": "baycrest",
@@ -893,7 +894,7 @@
           "dataType": "boolean",
           "minAnswers": 1,
           "maxAnswers": 1,
-          "description": "Select No if the study only uses data or materials that already exist."
+          "description": "Select 'No' if the study only uses data or materials that already exist."
         }
       },
       "prospective": {
@@ -1022,7 +1023,7 @@
         "drug": {
           "jcr:primaryType": "sch:Question",
           "specificationId": "FD-08",
-          "text": "Will participants be given a drug (a pharmaceutical or biological product) in this study?",
+          "text": "Will participants be given a drug (pharmaceutical or biological product) in this study?",
           "dataType": "text",
           "minAnswers": 1,
           "maxAnswers": 1,
@@ -1164,7 +1165,7 @@
         "thirdPartyPharma": {
           "jcr:primaryType": "sch:Question",
           "specificationId": "FD-11",
-          "text": "Is a pharmaceutical company, other than the participating institutions, involved in this study?",
+          "text": "Is a pharmaceutical company (other than the participating institutions) involved in this study?",
           "dataType": "boolean",
           "minAnswers": 1,
           "maxAnswers": 1,
@@ -2492,7 +2493,7 @@
         "transfer": {
           "jcr:primaryType": "sch:Question",
           "specificationId": "FD-22",
-          "text": "Will human data or human materials be transferred between institutions as part of this clinical trial?",
+          "text": "Will human data and/or human materials be transferred between institutions as part of this clinical trial?",
           "dataType": "boolean",
           "minAnswers": 1,
           "maxAnswers": 1,
@@ -2538,7 +2539,7 @@
         "transferToLead": {
           "jcr:primaryType": "sch:Question",
           "specificationId": "FD-23",
-          "text": "Will data or materials collected from trial participants be sent from the participating institutions to the lead institution?",
+          "text": "Will data or materials collected from trial participants be sent from the participating institutions to the Lead institution?",
           "dataType": "boolean",
           "minAnswers": 1,
           "maxAnswers": 1,
@@ -2563,7 +2564,7 @@
         "transferForAnalysis": {
           "jcr:primaryType": "sch:Question",
           "specificationId": "FD-24",
-          "text": "Will materials be sent from the lead institution to one particular institution, so that it can carry out analysis for this study?",
+          "text": "Will materials be sent from the Lead institution to one particular institution so that it can carry out analysis for this study?",
           "dataType": "boolean",
           "minAnswers": 1,
           "maxAnswers": 1,
@@ -2588,11 +2589,10 @@
         "authorship": {
           "jcr:primaryType": "sch:Question",
           "specificationId": "FD-25",
-          "text": "Will the investigator at that institution be an author or a non-author contributor?",
+          "text": "Will the investigator at that institution be an author or a non-author contributor, as defined by the ICMJE recommendations on authorship?",
           "dataType": "text",
           "minAnswers": 1,
           "maxAnswers": 1,
-          "description": "As the ICMJE recommendations on authorship define them.",
           "option1": {
             "jcr:primaryType": "sch:AnswerOption",
             "value": "author",
@@ -2748,7 +2748,7 @@
         "transfer": {
           "jcr:primaryType": "sch:Question",
           "specificationId": "FD-26",
-          "text": "Will human data or human materials be transferred between institutions for research that is not part of an active, prospective clinical trial?",
+          "text": "Will human data and/or human materials be transferred between institutions for research that is not part of an active, prospective clinical trial?",
           "dataType": "boolean",
           "minAnswers": 1,
           "maxAnswers": 1
@@ -3097,7 +3097,7 @@
         "visitingPersonnel": {
           "jcr:primaryType": "sch:Question",
           "specificationId": "FD-31",
-          "text": "Will anyone from one TAHSN institution be working at another TAHSN institution for this study?",
+          "text": "Will anyone from one TAHSN institution be working at another TAHSN institution for this study (visiting personnel)?",
           "dataType": "boolean",
           "minAnswers": 1,
           "maxAnswers": 1
@@ -3105,7 +3105,7 @@
         "healthRecords": {
           "jcr:primaryType": "sch:Question",
           "specificationId": "FD-32",
-          "text": "Will they access electronic health records (EHR or EMR) at the institution they are visiting?",
+          "text": "Will they access electronic health records (EHR/EMR) at the institution they are visiting?",
           "dataType": "boolean",
           "minAnswers": 1,
           "maxAnswers": 1,
